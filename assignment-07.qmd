@@ -1,0 +1,197 @@
+---
+title: "Assignment 7: Data Wrangling III"
+author: "Stephen Ogunnubi"
+date: today
+format: pdf
+---
+
+Use the IPEDS data sets in your data folder, `hd2007.csv`and `ic2007mission.csv`, to answer the questions below.
+
+For each question, use R code to work out the answer and then explain it in 1-2 sentances.
+
+> Hint: You may need to look up and download the data dictionaries for each file, which you can find on [this page](https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx)
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+library(tidyverse)
+data1 <- read_csv("data/hd2007.csv") |>
+  rename_all(tolower)
+
+data2 <- read_csv("data/ic2007mission.csv") |>
+  rename_all(tolower)
+```
+
+## Question One
+
+**a)** Join together the two datasets
+
+> Hint: Column names in `hd2007.csv` are uppercase (`UNITID`) while those in `ic2007mission.csv` are lowercase (`unitid`). There are multiple ways to handle this, but, `rename_all(tolower)` might be useful... 
+
+I also find these cheat sheets extremely helpful
+
+-   Cheat sheet for [stringr and regex](https://rstudio.github.io/cheatsheets/strings.pdf)
+-   Cheat sheet for [lubridate](https://rstudio.github.io/cheatsheets/lubridate.pdf)
+
+You can find all posit cheat sheets [here](https://rstudio.github.io/cheatsheets/)
+
+```{r}
+#| label: 1a
+data_join <- left_join(data1, data2, by = "unitid")
+```
+
+## Question Two
+
+**a)** How many chief administrator names start with "Dr."?
+
+> Hint: Many chief administrators are listed on more than one line due to branch campuses. Make sure to take this into account by keeping only distinct names.
+
+```{r}
+#| label: 2a
+data_join |>
+  select(chfnm) |>
+  count(chfnm) |>
+  filter(str_detect(str_to_lower(chfnm), "dr\\.?\\ ")) |>
+  arrange(desc(n))
+```
+**There are 677 chief administrators whose names start with "Dr."**
+
+
+**b)** Optional: How many chief administrator names end with the title "Ph.D." or some variant?
+
+```{r}
+#| label: 2b
+
+data_join |>
+  select(chfnm) |>
+  filter(str_detect(str_to_lower(chfnm), "ph\\.?d\\.?")) |>
+  count(chfnm)
+
+```
+**There are 132 chief administrator names that end with the title Ph.D.**
+
+
+## Question Three
+
+Among schools that provide their mission statement
+
+**a)** How many repeat their institutional name in their mission statement?
+
+```{r}
+#| label: 3a
+data3a <- data_join |>
+  select(instnm, mission) |>
+  mutate(instnm = str_to_lower(instnm),
+  mission = str_to_lower(mission),
+  repeats_name = str_detect(mission, instnm)) 
+
+data3a |>
+  filter(repeats_name == TRUE) |>
+  distinct(instnm)
+```
+**1,519 institutions repeated their institution name in their mission statement** 
+
+**b)** How many use the word _civic_?
+
+```{r}
+#| label: 3b
+data_join |>
+  select(mission) |>
+  filter(str_detect(str_to_lower(mission), "civic")) |>
+  count(n())
+
+```
+**49 institutions used the word 'civic' in their mission**
+
+**c)** Which top 3 states have the most schools with mission statements that use the word *future*?
+
+```{r}
+#| label: 3c
+data_join |>
+  select(unitid, instnm, stabbr, mission) |>
+  filter(str_detect(str_to_lower(mission), "future")) |>
+  group_by(stabbr) |>
+  summarize(schools_with_future = n(), .groups = "drop") |>
+  arrange(desc(schools_with_future))
+
+```
+
+The top 3 states have the most schools with mission statements that use the word *future* are: **California (24), Ohio (18), and Pennsylvania (14)**
+
+
+**d)** Which type of schools (public, private-non-profit, private-for-profit) are most likely to use the word *skill* in their mission statement?
+
+```{r}
+#| label: 3d
+data_join |>
+  select(unitid, instnm, control, mission) |>
+  filter(str_detect(str_to_lower(mission), "skill")) |>
+  group_by(control) |>
+  summarize(schools_with_skill = n(), .groups = "drop") |>
+  arrange(desc(schools_with_skill))
+
+```
+**Private-For-Profit institutions are most likely to use the word "skill" in their mission statement**
+
+## Question Four
+
+Among the schools that closed in 2007 or 2008 (and give a date with at least a month and year) 
+
+**a)** Which has been closed for the longest time? 
+
+```{r}
+#| label: 4a
+data_join |>
+  filter(closedat != -2) |>
+  select(unitid, instnm, closedat) |>
+  mutate(clean_date = parse_date_time(closedat,
+                                          orders = c("mdy", "my"))) |>
+  drop_na() |>
+  filter(clean_date == min(clean_date))
+  
+
+```
+**City College Inc** is the college that has been closed the longest. They closed on 2007/03/23
+
+
+**b)** How many months has it been from that school's close date to the beginning of this current month (1 March 2026)?
+
+```{r}
+#| label: 4b
+data_join |>
+  filter(closedat != -2) |>
+  select(unitid, instnm, closedat) |>
+  mutate(clean_date = parse_date_time(closedat,
+                                          orders = c("mdy", "my"))) |>
+  drop_na() |>
+    filter(clean_date == min(clean_date)) |>
+  mutate(months_diff = interval(clean_date, ymd("2026-03-01")) %/% months(1))
+```
+There are **227** months between the school's close date and the beginning of the current month, March 1, 2026
+
+**c)** How many days were there between the first school to close and the last?
+
+```{r}
+#| label: 4c
+library(lubridate)
+
+data_join |>
+  filter(closedat != -2) |>
+  select(unitid, instnm, closedat) |>
+  mutate(clean_date = parse_date_time(closedat,
+                                      orders = c("mdy", "my"))) |>
+  drop_na() |>
+  summarise(day_diff = min(clean_date) - max(clean_date))
+  
+
+```
+There are **436 days** between the first school to close and the last
+
+```{=html}
+<!--
+Once complete, turn in the .qmd file (must render successfully) to Canvas by Tuesday 12:00pm following the lesson.
+Assignments will be graded before next lesson on Wednesday in line with the grading policy outlined in the syllabus.
+-->
+```

@@ -1,0 +1,7 @@
+"0","#| label: 4b"
+"0","data |>"
+"0","  filter(!x1famincome %in% c(-8, -9)) |>"
+"0","  filter(x4evratndclg != -8) |> "
+"0"," mutate(income_group = ifelse(x1famincome %in% c(1, 2), 0, 1)) |> "
+"0","  group_by(income_group, x1region) |> "
+"0","  summarize(attended_percentage = mean(x4evratndclg == 1) * 100)"

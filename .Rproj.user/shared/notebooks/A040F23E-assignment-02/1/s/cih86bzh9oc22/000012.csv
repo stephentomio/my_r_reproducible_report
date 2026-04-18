@@ -1,0 +1,4 @@
+"0","#| label: 4a"
+"0","data |>"
+"0","  filter(!x4evratndclg == -8) |>"
+"0","  summarize(post_secondary_percent = mean(x4evratndclg == 1) *100)"

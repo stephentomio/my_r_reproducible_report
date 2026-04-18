@@ -1,0 +1,99 @@
+unit_Id,institution_name,model_cat
+110404,California Institute of Technology,SCSD
+110635,University of California-Berkeley,SCSD
+110644,University of California-Davis,SCSD
+110653,University of California-Irvine,SCSD
+110662,University of California-Los Angeles,SCSD
+110671,University of California-Riverside,SCSD
+110680,University of California-San Diego,SCSD
+110705,University of California-Santa Barbara,SCSD
+110714,University of California-Santa Cruz,SCDD
+122931,Santa Clara University,SCSD
+123961,University of Southern California,SCSD
+126614,University of Colorado Boulder,SCDD
+126775,Colorado School of Mines,SCSD
+129020,University of Connecticut,SCSD
+130794,Yale University,SCDD
+130943,University of Delaware,SCDD
+131159,American University,SCDD
+131469,George Washington University,SCDD
+131496,Georgetown University,SCDD
+131520,Howard University,SCSD
+133951,Florida International University,SCDD
+134097,Florida State University,SCDD
+134130,University of Florida,DCSD
+135726,University of Miami,SCDD
+137351,University of South Florida,SCSD
+139658,Emory University,SCDD
+139755,Georgia Institute of Technology-Main Campus,SCSD
+139959,University of Georgia,SCSD
+144050,University of Chicago,SCDD
+145600,University of Illinois Chicago,SCSD
+145637,University of Illinois Urbana-Champaign,SCSD
+147767,Northwestern University,DCDD
+151351,Indiana University-Bloomington,DCDD
+152080,University of Notre Dame,DCDD
+160755,Tulane University of Louisiana,SCSD
+162928,Johns Hopkins University,SCSD
+163286,University of Maryland-College Park,SCSD
+164924,Boston College,SCDD
+164988,Boston University,DCDD
+165015,Brandeis University,SCDD
+166027,Harvard University,SCSD
+166629,University of Massachusetts-Amherst,SCDD
+166683,Massachusetts Institute of Technology,SCSD
+167358,Northeastern University,SCDD
+168148,Tufts University,DCDD
+168421,Worcester Polytechnic Institute,SCSD
+170976,University of Michigan-Ann Arbor,DCDD
+171100,Michigan State University,SCSD
+174066,University of Minnesota-Twin Cities,DCDD
+179867,Washington University in St Louis,SCSD
+182670,Dartmouth College,SCSD
+185828,New Jersey Institute of Technology,SCDD
+186131,Princeton University,SCDD
+186371,Rutgers University-Camden,SCDD
+186380,Rutgers University-New Brunswick,SCDD
+186399,Rutgers University-Newark,SCSD
+186867,Stevens Institute of Technology,SCSD
+190150,Columbia University in the City of New York,DCDD
+190415,Cornell University,DCDD
+191241,Fordham University,SCDD
+193900,New York University,DCDD
+194824,Rensselaer Polytechnic Institute,SCSD
+195003,Rochester Institute of Technology,SCSD
+195030,University of Rochester,SCDD
+196079,Binghamton University,SCSD
+196088,University at Buffalo,SCDD
+196097,Stony Brook University,SCSD
+196413,Syracuse University,SCSD
+197708,Yeshiva University,SCSD
+198419,Duke University,SCDD
+199120,University of North Carolina at Chapel Hill,SCDD
+199193,North Carolina State University at Raleigh,SCSD
+199847,Wake Forest University,SCDD
+201645,Case Western Reserve University,SCDD
+211440,Carnegie Mellon University,DCDD
+212054,Drexel University,SCSD
+213543,Lehigh University,DCDD
+214777,Pennsylvania State University-Main Campus,SCSD
+215062,University of Pennsylvania,SCSD
+215293,University of Pittsburgh-Pittsburgh Campus,SCSD
+216597,Villanova University,DCSD
+217156,Brown University,SCDD
+217882,Clemson University,SCDD
+221999,Vanderbilt University,SCSD
+223232,Baylor University,SCDD
+227757,Rice University,SCDD
+228246,Southern Methodist University,SCDD
+228723,Texas A & M University-College Station,SCDD
+228778,The University of Texas at Austin,SCDD
+228875,Texas Christian University,SCSD
+231624,William & Mary,SCDD
+233921,Virginia Polytechnic Institute and State University,SCSD
+234076,University of Virginia-Main Campus,DCDD
+236948,University of Washington-Seattle Campus,SCSD
+239105,Marquette University,SCSD
+240444,University of Wisconsin-Madison,DCDD
+243744,Stanford University,SCSD
+243780,Purdue University-Main Campus,SCSD

@@ -1,0 +1,193 @@
+---
+title: "Assignment 8: Functions & Loops"
+author: "Stephen Ogunnubi"
+date: today
+format: pdf
+---
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+library(tidyverse)
+```
+
+## Question One
+
+**a)** Using a `for()` loop, read in the school test files from `data/sch-test/by-school/`.
+
+```{r}
+#| label: 1a
+files <- list.files("data/sch-test/by-school",
+                    full.names = T)
+
+for(i in files) {
+  file <- read_csv(i)
+}
+
+```
+
+
+**b)** Do the same, but, only for Bend Gate and Niagara
+
+```{r}
+#| label: 1b
+
+# FOR BEND GATE
+files_bend <- list.files("data/sch-test/by-school",
+                         full.names = T,
+                         pattern = "bend-gate")
+
+for(i in files_bend) {
+  read_csv(i)
+}
+
+
+# FOR NIAGARA
+files_niagara <- list.files("data/sch-test/by-school",
+                            full.names = T,
+                            pattern = "niagara")
+
+for(i in files_niagara) {
+  read_csv(i)
+}
+
+```
+
+> Hint: Looking inside the `list.files()` help file for somewhere you might use some regex
+
+**c)** Do it one more time, but include some code that add a column called `file_path` which contains the location where each row's information is coming from
+
+```{r}
+#| label: 1c
+
+# FOR BEND GATE
+files_bend <- list.files("data/sch-test/by-school",
+                         full.names = T,
+                         pattern = "bend-gate")
+
+for(i in files_bend) {
+  file <- read_csv(i) |>
+  mutate(file_path = i)
+  print(file)
+}
+
+
+
+
+# FOR NIAGARA
+files_niagara <- list.files("data/sch-test/by-school",
+                         full.names = T,
+                         pattern = "niagara")
+
+for(i in files_niagara) {
+  file <- read_csv(i) |>
+  mutate(file_path = i)
+  print(file)
+}
+
+```
+
+**d)** Bind the data sets from part **c)** together
+
+```{r}
+#| label: 1d
+# FOR BINDED BEND GATE & NIAGARA
+files_bn <- list.files("data/sch-test/by-school",
+                         full.names = T,
+                         pattern = "bend-gate|niagara")
+
+for(i in files_bn) {
+  file <- read_csv(i)
+  print(file)
+}
+
+data_bind <- tibble()
+
+for(i in files) {
+  file <- read_csv(i)|>
+  mutate(file_path = i)
+  data_bind <- bind_rows(data_bind, file)
+  
+}  
+
+```
+
+## Question Two
+
+**a)** Read in `hsls-small.dta`
+
+```{r}
+#| label: 2a
+library(haven)
+
+hsls_data <- read_dta("data/hsls-small.dta")
+
+```
+
+**b)** Write a function that
+
+1. Takes a `stu_id` as the input
+2. `paste()`s back a sentence which says `if()` they ever attended college `else()` whether their parent expected them to go to college
+  - If a student went to college it should return something like "this student went to college"
+  - If they didn't, it should return something like "this student did not go to college, their parents did/did not expect them to"
+3. `if()` the student went to college, add a second sentence that says how many months they had between high school and going to college
+4. Optional: Following from that, edit the second sentence to include how that student's delay compares to the average delay (you can pick, mean or median)
+
+```{r}
+#| label: 2b
+
+College_Status <- function(id) {
+  
+  student <- hsls_data |> dplyr::filter(stu_id == id)
+  
+  went_college <- student |> pull(x4evratndclg)
+  parent_raw <- student |> pull(x1paredexpct)
+  
+  
+  parent_expect <- if(parent_raw %in% c(5,6,7,8,9,10)) {
+    TRUE
+  } else {
+    FALSE
+  }
+  
+  if(went_college == 1) {
+    
+    sentence <- "This student went to college."
+    
+  } else {
+    
+    if(parent_expect) {
+      expect_text <- "their parents expected them to."
+    } else {
+      expect_text <- "their parents did not expect them to."
+    }
+    
+    sentence <- paste0(
+      "This student did not go to college, ",
+      expect_text
+    )
+  }
+  
+  final <- paste0(
+    "Here's the college attendance status update on this student with ID number - ",
+    id, ". ",
+    sentence
+  )
+  
+  return(final)
+}
+
+College_Status(10022)
+
+
+```
+
+
+```{=html}
+<!--
+Once complete, turn in the .qmd file (must render successfully) to Canvas by Tuesday 12:00pm following the lesson.
+Assignments will be graded before next lesson on Wednesday in line with the grading policy outlined in the syllabus.
+-->
+```

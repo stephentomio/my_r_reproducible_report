@@ -1,0 +1,7 @@
+"0","#| label: 1b"
+"0","score_gender_filtered_data <- data |>"
+"0","  filter(!x1txmtscor == -8, !x1sex == -9)"
+"0",""
+"0","score_gender_filtered_data |>"
+"0","  group_by(x1sex) |>"
+"0","  summarize(mean_by_gender = mean(x1txmtscor))"

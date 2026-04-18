@@ -1,0 +1,199 @@
+## -----------------------------------------------------------------------------
+##
+##' [PROJ: EDH 7645]
+##' [FILE: Data wrangling II: Appending, joining, and reshaping data]
+##' [INIT: 31 January 2020]
+##' [AUTH: Benjamin Skinner @btskinner]
+##' [EDIT: Matt Capaldi @ttalVlatt]
+##' [EDIT: Jue Wu]
+##' [UPDT: 03 February 2026]
+##
+## -----------------------------------------------------------------------------
+
+
+## ---------------------------
+##' [Libraries]
+## ---------------------------
+
+library(tidyverse)
+
+## -----------------------------------------------------------------------------
+##' [Append data]
+## -----------------------------------------------------------------------------
+
+## read in data, storing in data_*, where * is a unique number
+data_1 <- read_csv("data/sch-test/by-school/bend-gate-1980.csv")
+data_2 <- read_csv("data/sch-test/by-school/bend-gate-1981.csv")
+data_3 <- read_csv("data/sch-test/by-school/bend-gate-1982.csv")
+
+## show each
+data_1
+print (data_1)
+data_2
+data_3
+
+## append files
+data <- bind_rows(data_1, data_2, data_3)
+
+data_4 <- read_csv("data/sch-test/by-school/bend-gate-1983.csv")
+data_5 <- read_csv("data/sch-test/by-school/bend-gate-1984.csv")
+data_6 <- read_csv("data/sch-test/by-school/bend-gate-1985.csv")
+
+data <- data |> bind_rows(data_4, data_5, data_6)
+
+## show
+data
+print (data)
+
+
+
+data_split_left <- data[,1:2]
+data_split_right <- data[,3:5]
+
+print(data_split_left)
+print(data_split_right)
+
+## Append them back together side-by-side
+bind_cols(data_split_left, data_split_right)
+
+## -----------------------------------------------------------------------------
+##' [Join data]
+## -----------------------------------------------------------------------------
+
+## read in all_schools data
+
+## show
+data
+
+
+data <- read_csv("data/sch-test/all-schools.csv")
+group_by(data, year) |>
+  summarize(math_m = mean(math),
+            read_m = mean(read),
+            science_m = mean(science))
+
+## get test score summary 
+data_sum <- data |>
+    ## grouping by year so average within each year
+    group_by(year) |>
+    ## get mean(<score>) for each test
+    summarize(math_m = mean(math),
+              read_m = mean(read),
+              science_m = mean(science))
+
+## show
+data_sum
+
+## left join
+left_join(data, data_sum, by = "year")
+
+## Note: if we want to keep the joined data, we should assign it to data_join
+
+data_join <- left_join(data, data_sum, by = "year")
+
+## show
+data_join
+
+## start with our dataframe...
+data_joined <- data |>
+    ## pipe into left_join to join with data_sum using "year" as key
+    left_join(data_sum, by = "year")
+
+## show
+data_joined
+
+## Therefore 
+left_join(x = data,
+          y = data_sum,
+          by = "year")
+
+## Is exactly the same as
+data |>
+  left_join(x = _, ## If it helps to visualize, the _ is where the |> will go
+            y = data_sum,
+            by = "year")
+
+## Is exactly the same as
+data |>
+  left_join(data_sum,
+            by = "year")
+
+## -----------------------------------------------------------------------------
+##' [Reshape data]
+## -----------------------------------------------------------------------------
+
+## reading again just to be sure we have the original data
+data <- read_csv("data/sch-test/all-schools.csv")
+
+## print to see what the data structure looks like
+print(data)
+
+## wide to long
+data_long <- data |>
+    ## cols: current test columns
+    ## names_to: where "math", "read", and "science" will go
+    ## values_to: where the values in cols will go
+    pivot_longer(cols = c("math","read","science"),
+                 names_to = "test",
+                 values_to = "score")
+
+data_long <- data |>
+  pivot_longer(cols = c("math", "read", "science"),
+      names_to = "test",
+      values_to = "score")
+
+show (data_long)
+
+## show
+data_long
+
+## long to wide
+data_wide <- data_long |>
+    ## names_from: values in this column will become new column names
+    ## values_from: values in this column will become values in new cols
+    pivot_wider(names_from = "test",
+                values_from = "score")
+
+data_wide <- data_long |>
+  pivot_wider(names_from = "test",
+              values_from = "score")
+
+## show
+data_wide
+
+## read in very wide test score data
+data <- read_csv("data/sch-test/all-schools-wide.csv")
+
+## show
+data
+
+## wide to long
+data_long <- data |>
+    ## contains() looks for "19" in name: if there, it adds it to cols
+    pivot_longer(cols = contains("19"),
+                 names_to = c("test", "year"),
+                 names_sep = "_",
+                 values_to = "score")
+
+## show
+data_long
+
+## wide to long
+data_wide <- data_long |>
+    pivot_wider(values_from = score,
+                names_from = c(test, year),
+                names_sep = "_")
+
+data_wide <- data_long |>
+  pivot_wider(values_from = score,
+              names_from = c(test, year),
+              names_sep = "_")
+
+## show
+data_wide
+
+## -----------------------------------------------------------------------------
+##' *END SCRIPT*
+## -----------------------------------------------------------------------------
+
+# NA

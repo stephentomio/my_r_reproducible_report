@@ -1,0 +1,8 @@
+"0","#| label: 4a"
+"0","data_join |>"
+"0","  filter(closedat != -2) |>"
+"0","  select(unitid, instnm, closedat) |>"
+"0","  mutate(clean_date = parse_date_time(closedat,"
+"0","                                          orders = c(""mdy"", ""my""))) |>"
+"0","  drop_na() |>"
+"0","  filter(clean_date == min(clean_date))"

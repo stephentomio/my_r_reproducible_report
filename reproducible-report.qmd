@@ -1,0 +1,769 @@
+---
+title: "Examining Degree Pathways for the Computer Science Bachelor’s Education in US Colleges and Universities"
+author: "Stephen Ogunnubi"
+format: pdf
+date: today
+editor: visual
+---
+
+## Instructions to Run
+
+Four [**IPEDS**](https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx?year=2023&sid=24c28b35-fade-4ca2-afdb-7de974e71646&rtid=1) datasets were used for this study: **completions ([C2023_A](https://nces.ed.gov/ipeds/data-generator?year=2023&tableName=C2023_A&HasRV=1&type=csv&t=639112135751878098))**, **institutional characteristics ([HD2023_A](https://nces.ed.gov/ipeds/data-generator?year=2023&tableName=HD2023&HasRV=0&type=csv&t=639112135751878098))**, **finance ([F2223_F1A](https://nces.ed.gov/ipeds/data-generator?year=2023&tableName=F2223_F1A&HasRV=1&type=csv&t=639103371192925898)** and [**F2223_F2**](https://nces.ed.gov/ipeds/data-generator?year=2023&tableName=F2223_F2&HasRV=1&type=csv&t=639103371192925898)**)** (all 2023/2024 [**IPEDS data**](https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx?year=2023&sid=24c28b35-fade-4ca2-afdb-7de974e71646&rtid=7) downloadable by clicking the names of the files), and [**model_data**](https://drive.google.com/file/d/1IXiEs8qBL5INEAVIgU_4_3QzFW-XONJT/view?usp=sharing) collected from the program websites of the sampled institutions (also downloadable by clicking the name of the file). All these files are in `.csv` format and should be saved in a sub-folder called “**data**”, located in the same directory as the `.qmd` file.
+
+**Please note:** The IPEDS completions download includes two files—“**c2023_a_RV.csv**” (revised data) and “c2023_a.csv” (provisional data); this study uses “**c2023_a_RV**.**csv**.” Same applies to the finance data (i.e.: “**f2223_f1a_rv.csv**” and “**f2223_f2_rv.csv**”). The revised versions were used because they contain the most accurate, up-to-date figures and considered the final and corrected version of the initial/proviisonal version. The initial/provisional versions (e.g.: c2023_a\_.csv) do not reflect any updates made by colleges after the initial submission period.
+
+## Overview & Significance of the Study
+
+The purpose of this study is to examine and understand how institutional contexts shape the structure and delivery of computer science (CS) bachelor’s education in the US using the 2026 US News and World Reports’ Top 100 institutions as case study. Given that the computer science bachelor’s program is one of the most sought after, popular, and rigorous programs in the US with about 3 to 3.5% of undergraduate students in the US pursuing a degree in computer science ([NCES, 2022](https://nces.ed.gov/programs/coe/indicator/cta)) and it's degree earners increasing more than any other field [(NSCRC, 2024)](https://www.studentclearinghouse.org/nscblog/computer-science-has-highest-increase-in-bachelors-earners/), this study provides some qulitative insights that may help students, parents, institutions, and employers understand some vague nuances that surround how the CS bachelor’s education is run in various US institutions. At its core, this study aims to generate evidence-based insights that can inform institutional decision-making and ultimately enhance student success outcomes.
+
+## Method
+
+**Sample:**
+
+The sample size (n=97) was selected based on convenience sampling technique.
+
+**Analytic Strategy & Research Question(s):**
+
+This study was analyzed using a combination of quantitative data collected from IPEDS and qualitative data gotten from each of the sampled institution's computer science program webpage. Descriptive statistics, t-test, and logistic regression were used to answer the research questions: (1) How do institutional context shape the structure and delivery of computer science bachelor's education in the US? and (2) Is there a statistical relationship between institutional context and the CS bachelor's education?
+
+## Findings
+
+Qualitative data collected from each institution’s CS program webpage was used to design a model that structurally represents and explains the outcome variable, structure and delivery of the CS bachelor’s education. Conceptually, the structure represents where the program is housed while the delivery represents the bachelor’s degree variant awarded to graduates of the program. 
+
+From the sampled institutions, the distribution of the program model categories varied. Of all the four program model categories, the SCSD model was the most common, representing 47.4% of institutions (n = 46), followed by SCDD at 36.1% (n = 35). DCDD accounted for 14.4% (n = 14), and DCSD was the least common at 2.1% (n = 2). These results suggest substantial variation in program model adoption across institutions.
+
+A multinomial regression analysis was done to answer the question: "How does a 1-unit increase in log(endowment) change the odds of institutions adopting or being under the models DCDD, DCSD, SCDD, SCSD?". The result shows that as LOG_ENDOWMENT increases, the likelihood of institutions being in any of these three categories (DCSD, SCDD, SCSD) decreases relative to the baseline category (DCDD).
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+library(tidyverse)
+library(ggplot2)
+library(haven)
+library(nnet)
+library(kableExtra)
+library(gt)
+```
+
+```{r}
+#| label: load-data
+#| echo: false
+#| message: false
+#| warning: false
+
+completions <- read_csv("data/c2023_a_RV.csv")
+inst_char <- read_csv("data/hd2023.csv")
+finance_pub <- read_csv("data/f2223_f1a_rv.csv")
+financepriv <- read_csv("data/f2223_f2_rv.csv")
+model <- read_csv("data/model_data.csv")
+```
+
+```{r}
+#| label: data-cleaning
+#| echo: false
+#| message: false
+#| warning: false
+
+# ----------------------------------
+# COMPLETIONS DATA CLEANING
+# ----------------------------------
+completions <- completions |> 
+  select(UNITID, AWLEVEL, CIPCODE, MAJORNUM, CTOTALT, CTOTALM, CTOTALW, CAIANT, CASIAT, CBKAAT, CHISPT, CNHPIT, CWHITT, C2MORT, CUNKNT, CNRALT) |>
+  filter (UNITID %in% c(110404, 110635, 110644, 110653, 110662, 110671, 110680, 110705, 110714, 122931, 123961, 126614, 126775, 129020, 130794, 130943, 131159, 131469, 131496, 131520, 133951, 134097, 134130, 135726, 137351, 139658, 139755, 139959, 144050, 145600, 145637, 147767, 151351, 152080, 160755, 162928, 163286, 164924, 164988, 165015, 166027, 166629, 166683, 167358, 168148, 168421, 170976, 171100, 174066, 179867, 182670, 185828, 186131, 186371, 186380, 186399, 186867, 190150, 190415, 191241, 193900, 194824, 195003, 195030, 196079, 196088, 196097, 196413, 197708, 198419, 199120, 199193, 199847, 201645, 211440, 212054, 213543, 214777, 215062, 215293, 216597, 217156, 217882, 221999, 223232, 227757, 228246, 228723, 228778, 228875, 231624, 233921, 234076, 236948, 239105, 240444, 243744, 243780)) |>
+  filter(CIPCODE %in% c(11.0101, 11.0199, 11.0701, 11.9999)) |> # The reason we chose to use 11.0101, 11.0701, and 11.9999 CIP codes is because, (11.0101 is the CIP code for Computer Science, General), (11.0199 is the CIP code for Computer and Information Science, other), (11.0701 is the CIP code for Computer Science, Other), and (11.9999 is the CIP code for Computer and information sciences and support services, other). These variants of the CS program are the most common ones, and they will give us a good representation of the CS program as a whole. Using these three CIP codes will allow us to capture a wide range of CS programs while still maintaining a focus on the field of computer science and excluding extraneous variants like cloud computing, informatics, artificial intelligence, computer graphics and more. The use of these CIP codes results in the drop of "122931 - Santa Clara University" leaving us with 97 institutions, which is a private institution that offers a CS program variant that is not included in our analysis. This is a trade-off that we are willing to make in order to maintain the focus of our analysis on the most common variants of the CS program.
+  filter (MAJORNUM == 1) |>
+  filter (AWLEVEL == 5) |>
+  mutate(AWLEVEL = recode(AWLEVEL, `5` = "Bachelor's Degree"))  # We are filtering for AWLEVEL 5 because it represents bachelor's degree level completions, which is the level of education we are interested in analyzing for our project. We are not including other levels of education such as associate's degree or master's degree because they may not be directly comparable to bachelor's degree completions and may introduce additional complexity to our analysis that we do not want to include in our analysis. Also, AWLEVEL serves as a qualification check to ensure that we are analyzing the correct level of education for our project, which is bachelor's degree completions. By filtering for AWLEVEL 5, we can be confident that we are analyzing the correct level of education and that our analysis is focused on the most relevant data for our project. 
+
+  
+#casual note for self: filter(CIPCODE >= 11.0101 & CIPCODE <= 11.9999 #This is to filter for all CS program variants. We are not using this because it may include one or more extraneous variants of the CS program that we do not want to include in our analysis. 
+  
+completions <- completions |> 
+  group_by(UNITID, AWLEVEL) |> 
+  summarise(
+    CTOTALT = sum(CTOTALT, na.rm = TRUE),
+    CTOTALM = sum(CTOTALM, na.rm = TRUE),
+    CTOTALW = sum(CTOTALW, na.rm = TRUE),
+    CAIANT = sum(CAIANT, na.rm = TRUE),
+    CASIAT = sum(CASIAT, na.rm = TRUE),
+    CBKAAT = sum(CBKAAT, na.rm = TRUE),
+    CHISPT = sum(CHISPT, na.rm = TRUE),
+    CNHPIT = sum(CNHPIT, na.rm = TRUE),
+    CWHITT = sum(CWHITT, na.rm = TRUE),
+    C2MORT = sum(C2MORT, na.rm = TRUE),
+    CUNKNT = sum(CUNKNT, na.rm = TRUE),
+    CNRALT = sum(CNRALT, na.rm = TRUE)
+  ) 
+
+
+# ------------------------------------------------
+# INSTITUTIONAL CHARACTERISTICS DATA CLEANING
+# ------------------------------------------------
+inst_char <- inst_char |> 
+  select(UNITID, INSTNM, CONTROL, UGOFFER, CARNEGIE, LOCALE) |> #UGOFFER is the variable that indicates whether an institution offers undergraduate degree or not. Undergraduate degrees or certificates include associate's and bachelor's degrees, and certificates that require less-than 4 academic years of study. 1 means the institution offers undergraduate degree or certificate, and 2 means the institution does not offer undergraduate degree or certificate and -3 represents missing or unavailable variable. We are using this variable to filter for institutions that offer undergraduate degree or certificate because we are only interested in institutions that offer undergraduate degree or certificate in our analysis. It was intentionally included to serve as a qualification check to ensure that we are using institutions that offer undergraduate degree or certificate in our analysis, and to exclude any institutions that do not offer undergraduate degree or certificate from our analysis. 
+
+  filter (UNITID %in% c(110404, 110635, 110644, 110653, 110662, 110671, 110680, 110705, 110714, 122931, 123961, 126614, 126775, 129020, 130794, 130943, 131159, 131469, 131496, 131520, 133951, 134097, 134130, 135726, 137351, 139658, 139755, 139959, 144050, 145600, 145637, 147767, 151351, 152080, 160755, 162928, 163286, 164924, 164988, 165015, 166027, 166629, 166683, 167358, 168148, 168421, 170976, 171100, 174066, 179867, 182670, 185828, 186131, 186371, 186380, 186399, 186867, 190150, 190415, 191241, 193900, 194824, 195003, 195030, 196079, 196088, 196097, 196413, 197708, 198419, 199120, 199193, 199847, 201645, 211440, 212054, 213543, 214777, 215062, 215293, 216597, 217156, 217882, 221999, 223232, 227757, 228246, 228723, 228778, 228875, 231624, 233921, 234076, 236948, 239105, 240444, 243744, 243780, na.rm = TRUE)) |>
+mutate(CONTROL = recode(CONTROL, `1` = "Public", `2` = "Private Not-for-Profit")) |>
+mutate(UGOFFER = recode(UGOFFER, `1` = "Offers Undergraduate Degree/Certificate", `2` = "Does Not Offer Undergraduate Degree/Certificate")) |>
+mutate(CARNEGIE = recode(CARNEGIE, 
+    `15` = "Doctoral/Research: Extensive",
+    `16` = "Doctoral/Research: Intensive",
+    `21` = "Master's I",
+    `22` = "Master's II",
+    `31` = "Baccalaureate: Liberal Arts",
+    `32` = "Baccalaureate: General",
+    `33` = "Baccalaureate/Associate's",
+    `40` = "Associate's",
+    `51` = "Theological",
+    `52` = "Medical",
+    `53` = "Health Professions",
+    `54` = "Engineering",
+    `55` = "Business",
+    `56` = "Arts",
+    `57` = "Law",
+    `58` = "Teachers",
+    `59` = "Other Specialized")) |>
+  mutate(LOCALE = recode(LOCALE,
+                         `11` = "City: Large",
+    `12` = "City: Midsize",
+    `13` = "City: Small",
+    `21` = "Suburb: Large",
+    `22` = "Suburb: Midsize",
+    `23` = "Suburb: Small",
+    `31` = "Town: Fringe",
+    `32` = "Town: Distant",
+    `33` = "Town: Remote",
+    `41` = "Rural: Fringe",
+    `42` = "Rural: Distant",
+    `43` = "Rural: Remote"))
+
+
+
+# ------------------------------------------------
+# FINANCE DATA CLEANING
+# ------------------------------------------------
+finance_pub <- finance_pub |>
+  select(UNITID, F1FHA, F1H01, F1H02) |>
+  filter (UNITID %in% c(110404, 110635, 110644, 110653, 110662, 110671, 110680, 110705, 110714, 122931, 123961, 126614, 126775, 129020, 130794, 130943, 131159, 131469, 131496, 131520, 133951, 134097, 134130, 135726, 137351, 139658, 139755, 139959, 144050, 145600, 145637, 147767, 151351, 152080, 160755, 162928, 163286, 164924, 164988, 165015, 166027, 166629, 166683, 167358, 168148, 168421, 170976, 171100, 174066, 179867, 182670, 185828, 186131, 186371, 186380, 186399, 186867, 190150, 190415, 191241, 193900, 194824, 195003, 195030, 196079, 196088, 196097, 196413, 197708, 198419, 199120, 199193, 199847, 201645, 211440, 212054, 213543, 214777, 215062, 215293, 216597, 217156, 217882, 221999, 223232, 227757, 228246, 228723, 228778, 228875, 231624, 233921, 234076, 236948, 239105, 240444, 243744, 243780)) 
+
+
+  financepriv <- financepriv |>
+  select(UNITID, F2FHA, F2H01, F2H02) |>
+   filter (UNITID %in% c(110404, 110635, 110644, 110653, 110662, 110671, 110680, 110705, 110714, 122931, 123961, 126614, 126775, 129020, 130794, 130943, 131159, 131469, 131496, 131520, 133951, 134097, 134130, 135726, 137351, 139658, 139755, 139959, 144050, 145600, 145637, 147767, 151351, 152080, 160755, 162928, 163286, 164924, 164988, 165015, 166027, 166629, 166683, 167358, 168148, 168421, 170976, 171100, 174066, 179867, 182670, 185828, 186131, 186371, 186380, 186399, 186867, 190150, 190415, 191241, 193900, 194824, 195003, 195030, 196079, 196088, 196097, 196413, 197708, 198419, 199120, 199193, 199847, 201645, 211440, 212054, 213543, 214777, 215062, 215293, 216597, 217156, 217882, 221999, 223232, 227757, 228246, 228723, 228778, 228875, 231624, 233921, 234076, 236948, 239105, 240444, 243744, 243780))
+  
+  
+finance <- finance_pub |>
+  full_join(financepriv, by = "UNITID") |>
+  mutate(ENDOWMENT_ASS = coalesce(F1FHA, F2FHA)) |> # take F1FHA if available, else F2FHA
+  mutate(ENDOWMENT_VAL_BEG = coalesce(F1H01, F2H01)) |> # take F1HO1 if available, else F2HO1
+  mutate(ENDOWMENT_VAL_END = coalesce(F1H02, F2H02)) |> # take F1HO2 if available, else F2HO2
+  select(UNITID, ENDOWMENT_ASS, ENDOWMENT_VAL_BEG, ENDOWMENT_VAL_END) |>
+  mutate(ENDOWMENT_ASS = recode(ENDOWMENT_ASS, `1` = "yes", `2` = "no"))
+
+
+
+# ------------------------------------------------
+# MODEL DATA CLEANING
+# ------------------------------------------------
+model <- model |> rename(UNITID = unit_Id, INSTNM = institution_name, MODEL_CAT = model_cat)
+  
+```
+
+```{r}
+#| label: data-merging
+#| echo: false
+#| message: false
+#| warning: false
+
+data <- model |>
+  full_join(inst_char, by = c("UNITID", "INSTNM")) |>
+  inner_join(completions, by = "UNITID") |>
+  inner_join(finance, by = "UNITID")
+
+```
+
+```{r}
+#| label: descriptive table
+#| echo: false
+#| message: false
+#| warning: false
+#| include: false
+#install.packages("kableExtra")
+
+
+# ---------------------------------------------
+# SUMMARY STATISTICS
+# ---------------------------------------------
+
+# -----------------------------
+# 1. Institution Type
+# -----------------------------
+inst_type <- data |>
+  group_by(CONTROL) |>
+  summarise(N = n()) |>
+  mutate(Value = paste0(N, " (", round(N / sum(N) * 100, 1), "%)")) |>
+  select(Variable = CONTROL, Value) |>
+  mutate(Section = "Predictors: Institution Type (%)")
+
+# -----------------------------
+# 2. Carnegie Classification
+# -----------------------------
+carnegie <- data |>
+  group_by(CARNEGIE) |>
+  summarise(N = n()) |>
+  mutate(Value = paste0(N, " (", round(N / sum(N) * 100, 1), "%)")) |>
+  select(Variable = CARNEGIE, Value) |>
+  mutate(Section = "Carnegie Classification (%)")
+
+# -----------------------------
+# 3. Locale
+# -----------------------------
+locale <- data |>
+  group_by(LOCALE) |>
+  summarise(N = n()) |>
+  mutate(Value = paste0(N, " (", round(N / sum(N) * 100, 1), "%)")) |>
+  select(Variable = LOCALE, Value) |>
+  mutate(Section = "Locale (%)")
+
+# -----------------------------
+# 4. CS Bachelor Completions (mean)
+# -----------------------------
+cs_completions <- data |>
+  summarise(
+    `Total Graduates (mean)` = round(mean(CTOTALT, na.rm = TRUE), 1),
+    `Male Graduates (mean)`  = round(mean(CTOTALM, na.rm = TRUE), 1),
+    `Female Graduates (mean)` = round(mean(CTOTALW, na.rm = TRUE), 1)
+  ) |>
+  pivot_longer(everything(), names_to = "Variable", values_to = "Value") |>
+  mutate(Section = "CS Bachelor Completions (mean)")
+
+# -----------------------------
+# 5. Race/Ethnicity (mean counts)
+# -----------------------------
+race <- data |>
+  summarise(
+     White   = round(mean(CWHITT, na.rm = TRUE), 1),
+    Asian   = round(mean(CASIAT, na.rm = TRUE), 1),
+    Hispanic = round(mean(CHISPT, na.rm = TRUE), 1),
+    Black   = round(mean(CBKAAT, na.rm = TRUE), 1),
+    American_Indian   = round(mean(CAIANT, na.rm = TRUE), 1),
+    Native_Hawaiian = round(mean(CNHPIT, na.rm = TRUE), 1),
+    Two_More_Races = round(mean(C2MORT, na.rm = TRUE), 1),
+    Uknown = round(mean(CUNKNT, na.rm = TRUE), 1),
+    Intl = round(mean(CNRALT, na.rm = TRUE), 1)
+  ) |>
+  pivot_longer(everything(), names_to = "Variable", values_to = "Value") |>
+  mutate(Section = "Race/Ethnicity (mean counts)")
+
+# -----------------------------
+# 6. Endowment (yes/no)
+# -----------------------------
+endowment <- data |>
+  group_by(ENDOWMENT_ASS) |>
+  summarise(N = n()) |>
+  mutate(Value = paste0(N, " (", round(N / sum(N) * 100, 1), "%)")) |>
+  select(Variable = ENDOWMENT_ASS, Value) |>
+  mutate(Section = "Endowment (%)")
+
+# -----------------------------
+# 7. Program Model Category
+# -----------------------------
+model_cat <- data |>
+  group_by(MODEL_CAT) |>
+  summarise(N = n()) |>
+  mutate(Value = paste0(N, " (", round(N / sum(N) * 100, 1), "%)")) |>
+  select(Variable = MODEL_CAT, Value) |>
+  mutate(Section = "Outcome: Program Model Category (%)")
+
+# -----------------------------
+# Combine All Sections
+# -----------------------------
+descriptive_table <- bind_rows(
+  inst_type|> mutate(Value = as.character(Value)),
+  carnegie|> mutate(Value = as.character(Value)),
+  locale|> mutate(Value = as.character(Value)),
+  cs_completions|> mutate(Value = as.character(Value)),
+  race|> mutate(Value = as.character(Value)),
+  endowment|> mutate(Value = as.character(Value)),
+  model_cat|> mutate(Value = as.character(Value))
+) |>
+  select(Section, Variable, Value)
+
+# View final table
+descriptive_table |>
+  kable (caption = "Table 1. Descriptive Characteristics of Institutions and CS Bachelor’s Completions",
+         digits = 2)
+
+```
+
+```{r}
+#| label: formatting table
+#| echo: false
+#| message: false
+#| warning: false
+
+
+descriptive_table_gt <- descriptive_table |>
+  gt(groupname_col = "Section") |>
+  
+  # Table Title
+  tab_header(
+    title = "Table 1. Descriptive Characteristics of Institutions and CS Bachelor’s Completions",
+    subtitle = "Full Sample (N = 97)"
+  ) |>
+  
+  # Column labels
+  cols_label(
+    Variable = "Variable",
+    Value = "Full Sample (N = 97)"
+  ) |>
+  
+  # Bold section headers
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_row_groups()
+  ) |>
+  
+  # Text Alignment
+  cols_align(
+    align = "left",
+    columns = Variable
+  ) |>
+  cols_align(
+    align = "center",
+    columns = Value
+  ) |>
+  
+  # Improve spacing
+  tab_options(
+    table.font.size = 12,
+    data_row.padding = px(4)
+  )
+
+descriptive_table_gt
+```
+
+```{r}
+#| label: plots
+#| echo: FALSE
+#| message: false
+
+# -------------------------------------------------------------------------------------------------------------------------------
+# DISTRIBUTION OF DEPENDENT VARIABLE, PROGRAM MODEL 
+# -------------------------------------------------------------------------------------------------------------------------------
+model_by_inst_count_summary <- data |>
+  distinct(UNITID, INSTNM, MODEL_CAT) |>  
+  group_by(MODEL_CAT) |>
+  summarise(
+    NUMBER_OF_INST = n(),
+  .groups = "drop") |>
+  mutate(
+    PERCENTAGE = round(NUMBER_OF_INST / sum(NUMBER_OF_INST) * 100, 2)
+  ) |>
+  arrange(desc(NUMBER_OF_INST))
+
+
+
+model_by_inst_count_plot <- ggplot(model_by_inst_count_summary, 
+       aes(x = reorder(MODEL_CAT, -NUMBER_OF_INST), 
+           y = NUMBER_OF_INST, 
+           fill = MODEL_CAT)) +
+  geom_bar(stat = "identity", width = 0.7) +
+  geom_text(aes(label = paste0(NUMBER_OF_INST, " (", PERCENTAGE, "%)")),
+            vjust = -0.5,
+            size = 3) +
+  labs(
+    title = "Distribution of Model Category",
+    x = "Model Category",
+    y = "Number of Institutions",
+    caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US", width = 100
+  )) +
+  theme_minimal() +
+  theme(legend.position = "none", 
+        plot.caption = element_text(hjust = 0.5),
+        plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("DCDD" = "#0021A5",
+                               "DCSD" = "#FA4616",
+                               "SCDD" = "#22884C",
+                               "SCSD" = "#F2A900")) +
+  coord_flip ()
+
+
+
+
+# -----------------------------------------------------------------------------
+# DISTRIBUTION OF PROGRAM MODEL BY INSTITUTION TYPE (PUBLIC VS PRIVATE)
+# -----------------------------------------------------------------------------
+
+model_by_inst_type_summary <- data |>
+  distinct(UNITID, INSTNM, CONTROL, MODEL_CAT) |>  
+  group_by(MODEL_CAT, CONTROL) |>
+  summarise(NUMBER_OF_INST = n(), .groups = "drop") |>
+  group_by(MODEL_CAT) |>
+  mutate(
+    PERCENTAGE = round(NUMBER_OF_INST / sum(NUMBER_OF_INST) * 100, 2)
+  )
+
+
+model_by_inst_type_plot <- ggplot(model_by_inst_type_summary, 
+       aes(x = MODEL_CAT,
+           y = NUMBER_OF_INST,
+           fill = CONTROL)) +
+  geom_col(position = "fill") +
+  geom_text(aes(label = paste0(PERCENTAGE, "%")),
+            position = position_fill(vjust = 0.5),
+            size = 3,
+            color = "white") +
+  labs(
+    title = "Distribution of Program Models by Institution Type",
+    x = "Model Category",
+    y = "Proportion",
+    fill = "Control (Public/Private)",
+    caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US", width = 100
+  )) +
+  theme_minimal() +
+  theme( 
+        plot.caption = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("Public" = "#0021A5",
+                               "Private Not-for-Profit" = "#FA4616"))
+
+
+
+
+
+# -------------------------------------------------------------------------------------------------------------------------------
+# DISTRIBUTION OF PROGRAM MODEL BY CARNEGIE CLASSIFICATION 2023/24 ACADEMIC YEAR
+# -------------------------------------------------------------------------------------------------------------------------------
+
+carnegie_by_model <- data |>
+  distinct(UNITID, INSTNM, MODEL_CAT, CARNEGIE) |>
+  group_by(CARNEGIE, MODEL_CAT) |>
+  summarise(Number_of_Institutions = n(), .groups = "drop") |>
+  group_by(CARNEGIE) |>
+  mutate(Proportion = Number_of_Institutions / sum(Number_of_Institutions) * 100)
+
+carnegie_by_model_plot <- ggplot(carnegie_by_model, aes(x = CARNEGIE, y = Number_of_Institutions, fill = MODEL_CAT)) +
+  geom_bar(stat = "identity") + 
+  geom_text(aes(label = Number_of_Institutions),
+            position = position_stack(vjust = 0.5),
+            size = 3,
+            color = "white") +
+  labs(title = "Count of Inst. By Program Model & Carnegie Classification",
+       x = "Carnegie Classification",
+       y = "Number of Institutions",
+       fill = "Model Category",
+       caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US", width = 100
+  )) +
+  theme_minimal() +
+  theme(
+        plot.caption = element_text(hjust = 0.5)) +
+  coord_flip() +
+  scale_fill_manual(values = c("DCDD" = "#0021A5",
+                               "DCSD" = "#FA4616",
+                               "SCDD" = "#22884C",
+                               "SCSD" = "#F2A900"))
+
+
+
+
+# -----------------------------------------------------------------------------
+# DISTRIBUTION OF PROGRAM MODEL BY LOCALE 2023/24 ACADEMIC YEAR
+# ---------------------------------------------------------------------------
+
+model_by_locale <- data |>
+  distinct(UNITID, INSTNM, MODEL_CAT, LOCALE) |>
+  group_by(LOCALE, MODEL_CAT) |>
+  summarise(Number_of_Institutions = n(), .groups = "drop") |>
+  group_by(LOCALE) |>
+  mutate(Proportion = Number_of_Institutions / sum(Number_of_Institutions) * 100)
+
+# Convert LOCALE to factor for consistent ordering (optional: order by total count)
+locale_order <- model_by_locale |>
+  group_by(LOCALE) |>
+  summarise(Total = sum(Number_of_Institutions)) |>
+  arrange(desc(Total)) |>
+  pull(LOCALE)
+
+model_by_locale$LOCALE <- factor(model_by_locale$LOCALE, levels = locale_order)
+
+model_by_locale_plot <- ggplot(model_by_locale, aes(x = LOCALE, y = Number_of_Institutions, fill = MODEL_CAT)) +
+  geom_bar(stat = "identity") +  # raw counts, stacked by default
+  geom_text(aes(label = Number_of_Institutions),
+            position = position_stack(vjust = 0.5),
+            size = 3,
+            color = "white") +
+  labs(title = "Count of Inst. By Program Model & Locale",
+       x = "Locale",
+       y = "Number of Institutions",
+       fill = "Model Category",
+       caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US", width = 100
+  )) +
+  theme_minimal() +
+  theme(
+        plot.caption = element_text(hjust = 0.5)) +
+  coord_flip() +
+  scale_fill_manual(values = c("DCDD" = "#0021A5",
+                               "DCSD" = "#FA4616",
+                               "SCDD" = "#22884C",
+                               "SCSD" = "#F2A900"))
+
+
+
+
+
+
+# -----------------------------------------------------------------------------
+# DISTRIBUTION OF GENDER BY PROGRAM MODEL 2023/24 ACADEMIC YEAR
+# -----------------------------------------------------------------------------
+
+  gdbymodel_summary <- data |>
+group_by(MODEL_CAT) |>
+  summarise(
+    TOTAL_MEN = sum(CTOTALM, na.rm = TRUE),
+    TOTAL_WOMEN = sum(CTOTALW, na.rm = TRUE),
+    TOTAL_STUDENTS = sum(CTOTALT, na.rm = TRUE)
+  ) |>
+  mutate(
+    PERCENT_MEN = round(TOTAL_MEN / TOTAL_STUDENTS * 100, 2),
+    PERCENT_WOMEN = round(TOTAL_WOMEN / TOTAL_STUDENTS * 100,2)
+  )
+
+gdbymodel_summary <- gdbymodel_summary |> #pivoting the model category summary longer for easier breakdown to calculate percent
+  select(MODEL_CAT, PERCENT_MEN, PERCENT_WOMEN) |>
+  pivot_longer(
+    cols = starts_with("PERCENT"),
+    names_to = "GENDER",
+    values_to = "PERCENTAGE"
+  )
+
+gdbymodel_summary <- gdbymodel_summary |> #renaming the values under gender from percent_men and percent_women to men & women
+  mutate(GENDER = case_when(
+    GENDER == 'PERCENT_MEN' ~ 'Men',
+    GENDER == 'PERCENT_WOMEN' ~ 'Women',
+    TRUE ~ GENDER
+  ))
+
+
+gender_by_model_plot <- ggplot(gdbymodel_summary, aes(x = MODEL_CAT, #plotting the stacked bar chart 
+                    y = PERCENTAGE, 
+                    fill = GENDER)) +
+  geom_bar(stat = "identity", 
+           position = "fill") +
+  geom_text(aes(label = paste0(PERCENTAGE, "%")),
+            position = position_fill(vjust = 0.5),
+            size = 3,
+            color = "white") +
+  labs(title = "Gender Distribution by Model Category",
+       x = "Model Category",
+       y = "Percentage",
+       fill = "GENDER",
+       caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US", width = 100
+  )) +
+  theme_minimal() +
+  theme( 
+        plot.caption = element_text(hjust = 0.5),
+    plot.title = element_text(hjust = 0.5)
+  ) +
+  scale_fill_manual(values = c("Men" = "#0021A5",
+                               "Women" = "#FA4616")) 
+
+
+
+
+
+# -----------------------------------------------------------------------------
+# STACKED BAR CHART OF RACE/ETHNICITY BY MODEL CATEGORY 2023/24 ACADEMIC YEAR
+# -----------------------------------------------------------------------------
+
+race_by_model <- data |>
+  group_by(MODEL_CAT) |>
+  summarise(
+    AI_AN = sum(CAIANT, na.rm = TRUE),
+    Asian = sum(CASIAT, na.rm = TRUE),
+    Black = sum(CBKAAT, na.rm = TRUE),
+    Hispanic = sum(CHISPT, na.rm = TRUE),
+    NH_Pacific = sum(CNHPIT, na.rm = TRUE),
+    White = sum(CWHITT, na.rm = TRUE),
+    Two_or_more = sum(C2MORT, na.rm = TRUE),
+    Unknown = sum(CUNKNT, na.rm = TRUE),
+    Intl = sum(CNRALT, na.rm = TRUE)
+  ) |>
+  pivot_longer(cols = AI_AN:Intl, names_to = "Race_Ethnicity", values_to = "Count") |>
+  group_by(MODEL_CAT) |>
+  mutate(Percent = Count / sum(Count) * 100)
+
+race_by_model_plot <- ggplot(race_by_model, aes(x = MODEL_CAT, y = Percent, fill = Race_Ethnicity)) +
+  geom_bar(stat = "identity", position = "fill") +
+  labs(title = "Race/Ethnicity Distribution by Model Category",
+       x = "Model Category",
+       y = "Proportion",
+       caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US", width = 100
+  )) +
+  theme_minimal() +
+  theme(
+        plot.caption = element_text(hjust = 0.5)) +
+  coord_flip()
+  
+
+ 
+ # -----------------------------------------------------------------------------------------------------------------
+ # SCATTERPLOT OF ENDOWMENT VALUE BY MODEL CATEGORY (ONLY FOR INSTITUTIONS WITH ENDOWMENT) 2023/24 ACADEMIC YEAR
+ # -----------------------------------------------------------------------------------------------------------------
+ 
+ endowment_by_model_plot <- ggplot(data |> filter(ENDOWMENT_ASS == "yes"), 
+       aes(x = MODEL_CAT, y = ENDOWMENT_VAL_END / 1e6, color = MODEL_CAT)) +
+  geom_jitter(width = 0.2, alpha = 0.7) +
+  stat_summary(fun = mean, geom = "point", size = 3, shape = 18, color = "black") +
+  labs(title = "Endowment Distribution Across Model Categories",
+       x = "Model Category",
+       y = "Endowment at End of 2023/24 (Million $)", 
+       caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US", width = 100
+  )) +
+  theme_minimal() +
+  theme(legend.position = "none", 
+        plot.caption = element_text(hjust = 0.5))
+
+
+
+# -----------------------------------------------------------------------------
+# BOX PLOT SHOWING PROGRAM SIZE (TOTAL CS GRADUATES) BY MODEL CATEGORY
+# -----------------------------------------------------------------------------
+
+prog_or_inst_size_by_model <- ggplot(data, aes(x = MODEL_CAT, y = CTOTALT, fill = MODEL_CAT)) +
+  geom_boxplot() +
+  labs(
+    title = "Boxplot of Program Size By Program Model",
+    x = "Model Category",
+    y = "Total CS Graduates",
+    caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US", width = 100
+  )) +
+  theme_minimal() +
+  theme(legend.position = "none", 
+        plot.caption = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("DCDD" = "#0021A5",
+                               "DCSD" = "#FA4616",
+                               "SCDD" = "#22884C",
+                               "SCSD" = "#F2A900"))
+
+
+
+# ALL PLOTS FOR EASE OF VIEWING
+#model_by_inst_count_plot
+#model_by_inst_type_plot
+#carnegie_by_model_plot
+#model_by_locale_plot
+#gender_by_model_plot
+#race_by_model_plot
+#endowment_by_model_plot
+#prog_or_inst_size_by_model
+
+```
+
+```{r}
+#| label: grouping-plots
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 12
+#| fig-height: 7
+
+
+#install.packages("patchwork")
+library(patchwork)
+
+remove_caption <- function(p) {
+  p + theme(plot.caption = element_blank()) 
+} 
+
+shrink_text <- function(p) {
+  p + theme(
+    plot.title = element_text(size = 10),
+    axis.title = element_text(size = 9),
+    axis.text = element_text(size = 8)
+  )
+}
+
+model_by_inst_count_plot_nc <- remove_caption(model_by_inst_count_plot)
+model_by_inst_type_plot_nc <- remove_caption(model_by_inst_type_plot)
+carnegie_by_model_plot_nc <- remove_caption(carnegie_by_model_plot)
+model_by_locale_plot_nc <- remove_caption(model_by_locale_plot)
+gender_by_model_plot_nc <- remove_caption(gender_by_model_plot)
+race_by_model_plot_nc <- remove_caption(race_by_model_plot)
+endowment_by_model_plot_nc <- remove_caption(endowment_by_model_plot)
+prog_or_inst_size_by_model_nc <- remove_caption(prog_or_inst_size_by_model)
+
+
+group1 <- (
+  model_by_inst_count_plot_nc +
+  model_by_inst_type_plot_nc +
+  carnegie_by_model_plot_nc +
+  model_by_locale_plot_nc
+) + plot_layout(ncol = 2)
+
+group2 <- (
+  gender_by_model_plot_nc +
+  race_by_model_plot_nc +
+  endowment_by_model_plot_nc +
+  prog_or_inst_size_by_model_nc
+) + plot_layout(ncol = 2)
+
+
+group1 
+
+group2 + plot_annotation(
+  caption = str_wrap("DCDD: Different Colleges Different Degrees; DCSD: Different Colleges Same Degree; SCDD: Same College Different Degrees; SCSD: Same College Same Degree. These are the four models that explain the structure and delivery of computer science education in the US. All plots are for the 2023/24 academic year"),
+  theme = theme(plot.caption = element_text(hjust = 0.5))
+)
+
+
+```
+
+```{r}
+#| label: analysis
+#| echo: false
+#| message: false
+#| warning: false
+#| include: false
+
+
+data_fltd_for_endow_analysis <- data |>
+  filter(ENDOWMENT_ASS == "yes") |>
+  mutate(LOG_ENDOWMENT = log10(ENDOWMENT_VAL_END))
+
+model <- multinom(MODEL_CAT ~ LOG_ENDOWMENT, data = data_fltd_for_endow_analysis)
+
+summary(model)
+
+model2 <- multinom(MODEL_CAT ~ LOG_ENDOWMENT + CARNEGIE + LOCALE, data = data_fltd_for_endow_analysis)
+summary(model2)
+
+exp(coef(model2))
+
+```
+
+```{=html}
+<!--
+End of script
+-->
+```
+
+## Limitations & Future Research
+
+While this study was able to highlight some basic results that may provide readers with knowledge of certain institutional contexts, it omits some other vital contexts that can be used to explain the outcome variable.
+
+## Appendix:
+
+Variables
+
+|                      |                                                     |
+|----------------------|-----------------------------------------------------|
+| Independent Variable | institutional context                               |
+| Dependent Variable   | structure and delivery of the CS bachelor's program |
+
+## Reference
+
+National Student Clearinghouse Research Center. (2024, May 27). *Computer science has highest increase in bachelor’s earners*. [https://www.studentclearinghouse.org/nscblog/computer-science-has-highest-increase-in-bachelors-earners](https://www.studentclearinghouse.org/nscblog/computer-science-has-highest-increase-in-bachelors-earners/)
+
+National Center for Education Statistics. (n.d.). *The condition of education: Postsecondary attainment*. <https://nces.ed.gov/programs/coe/indicator/cta>

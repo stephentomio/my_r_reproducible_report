@@ -1,0 +1,83 @@
+---
+title: "Final Project Class Practice"
+author: Stephen Ogunnubi
+format: pdf
+date: today
+editor: visual
+editor_options: 
+  chunk_output_type: console
+---
+
+# Data
+
+1.  My project will be centered on examining and understanding **how institutional contexts shape the structure and delivery of computer science (CS) bachelor’s education in the US** using the USNews Top 100 universities as case study. The computer science (CS) bachelor's program across all universities in the US has been observed to be housed in the College of Liberal Arts and Sciences (CLAS) and/or the College of Engineering while offering varying bachelor’s degree types (BA, BS, B.Eng). A preliminary review of already collected institutional data (web content data collection and analysis) reveals that the CS bachelor’s programs in U.S. colleges and universities cluster into four distinct models that are majorly defined by (1) whether the CS program is housed within a single college or multiple colleges and (2) whether institutions offer a single CS degree or multiple CS-related bachelor’s degrees (B.A., B.S., B.Eng.). Given this observed disparity, I will be utilizing publicly available data to explore more about the models, answer the questions below, and apply the results to understand the implication of these institutional contexts on students’ success (in and after graduation, e.g. employment implications).
+
+2.  I will be using [IPEDS](https://nces.ed.gov/ipeds/use-the-data) publicly available data for this project. The specific data-sets and files that will be used are the 2023/24 ***completions***, ***finance***, and **institutional characteristics** data-sets.The specific sub-set of the **institutioinal charactaeristics** dataset will be:
+
+-   Carnegie
+-   Urbanicity
+-   Control
+
+```{r}
+#| label: fig-math
+#| fig-cap: "Math Test Score By Sex/Gender"
+
+library(tidyverse)
+library(haven)
+#install.packages("knitr")
+library(knitr)
+
+data <- read_dta("data/hsls-small.dta")
+
+ggplot(data) +
+  geom_histogram(aes(x = x1txmtscor,
+                 fill = as_factor(x1sex))
+  ) +
+  labs(x = "Math Test Score", 
+         fill = "Sex") + 
+  theme_bw()
+
+ggsave("math_histogram.png")
+
+```
+
+In @fig-math, we see XYZ
+
+```{r}
+#| label: tbl-math
+#| tbl-cap: "Summary of Math Test Scores"
+
+
+data <- data |> 
+  drop_na(x1txmtscor)
+
+data |>
+  summarize(mean(x1txmtscor)) |>
+  kable(col.names = c("Mean of Math Score"),
+        digits = 2)
+```
+
+In @tbl-math, we see WXY
+
+```{r}
+#| label: tbl-region
+#| tbl-cap: "Summary of Math Test Scores"
+
+data |> 
+  group_by(as_factor(x1region)) |>
+  summarize(mean = mean(x1txmtscor),
+            median = median(x1txmtscor),
+            min = min(x1txmtscor),
+            max = max(x1txmtscor)) |>
+  kable(col.names = c("Region", "Mean", "Median", "Min", "Max"),
+        digits = 2)
+
+```
+
+![](math_histogram.png)
+
+Note to self:
+
+This code right here helps you fix the rending to PDF issue whenever it glitches by allowing you render to pdf using TYPST. See the code below:
+
+knitr: opts_chunk: dev: "png"

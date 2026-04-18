@@ -1,0 +1,5 @@
+"0","#| label: 3b"
+"0","data |>"
+"0","  filter(x4hscompstat %in% c(1, 2)) |>"
+"0","  group_by(x1region) |>"
+"0","  summarize(GED_percent = mean(x4hscompstat == 2)*100)"

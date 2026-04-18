@@ -1,0 +1,5 @@
+"0","#| label: 1d"
+"0","data_with_regional_avg |>"
+"0","  mutate(score_diff = x1txmtscor - avg_test_score) |>"
+"0","  group_by(x1region) |>"
+"0","  summarize(regional_mean_diff = mean(score_diff))"

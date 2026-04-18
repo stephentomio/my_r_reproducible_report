@@ -1,0 +1,7 @@
+"0","#| label: 3d"
+"0","data_join |>"
+"0","  select(unitid, instnm, control, mission) |>"
+"0","  filter(str_detect(str_to_lower(mission), ""skill"")) |>"
+"0","  group_by(control) |>"
+"0","  summarize(schools_with_skill = n(), .groups = ""drop"") |>"
+"0","  arrange(desc(schools_with_skill))"

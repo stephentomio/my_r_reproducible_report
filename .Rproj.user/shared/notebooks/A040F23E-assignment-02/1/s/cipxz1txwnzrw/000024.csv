@@ -1,0 +1,5 @@
+"0",""
+"0",""
+"0","data |>"
+"0","  filter(x1poverty185 == 1, !x1famincome %in% c(-8, -9)) |>"
+"0","  summarize(median_household_income = median(x1famincome))"

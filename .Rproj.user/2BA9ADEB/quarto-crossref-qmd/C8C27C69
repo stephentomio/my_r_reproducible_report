@@ -1,0 +1,25 @@
+{
+    "entries": [
+        {
+            "file": "Final_Project_Class_Practice.qmd",
+            "type": "tbl",
+            "id": "math",
+            "suffix": "",
+            "title": "Summary of Math Test Scores"
+        },
+        {
+            "file": "Final_Project_Class_Practice.qmd",
+            "type": "tbl",
+            "id": "region",
+            "suffix": "",
+            "title": "Summary of Math Test Scores"
+        },
+        {
+            "file": "Final_Project_Class_Practice.qmd",
+            "type": "fig",
+            "id": "math",
+            "suffix": "",
+            "title": "Math Test Score By Sex/Gender"
+        }
+    ]
+}

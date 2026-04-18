@@ -1,0 +1,6 @@
+"0","#| label: 1d
+library(readxl)
+data_r_class_family <- read_excel(""data/r-class-family.xlsx"") #Used copilot to generate this line 
+data_r_class_family
+"
+"0",""

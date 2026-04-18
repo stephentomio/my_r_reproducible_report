@@ -1,0 +1,124 @@
+---
+title: "Assignment 9: Basic Models"
+author: "Stephen Ogunnubi"
+format: pdf
+date: today
+---
+
+Use the `hsls_small.csv` data set from the lesson answer the following questions
+
+- You will need to use variables on math scores, students' poverty level, postsecondary attendance, sex, family income, parental education
+
+> Hint: You're going to need the [code book](https://nces.ed.gov/datalab/onlinecodebook) to identify the necessary variables
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+
+library(tidyverse)
+library(tidymodels)
+library(estimatr)
+library(stargazer)
+library(gtsummary)
+library(gt)
+library(knitr)
+```
+
+
+```{r}
+#| label: data-prep
+#| echo: false
+#| message: false
+data <- read_csv("data/hsls-small.csv") |>
+  select(stu_id, x1txmtscor, x1poverty185, x4evratndclg, x1sex, x1famincome, x1paredu) |>
+  filter(! if_any(.cols = everything(),
+                  .fns = ~ . %in% c(-8, -9))) |>
+  mutate(across(.cols = c(stu_id, x1poverty185, x4evratndclg, x1sex, x1famincome, x1paredu),
+                .fns = ~ factor(.)))
+  
+```
+
+
+## Question One
+
+**a)** Conduct a t-test to compare math scores between students below 185% of the federal poverty line and those above it. Is there a statistically significant difference?
+
+```{r}
+#| label: 1a
+
+t.test(x1txmtscor ~ x1poverty185, data = data)
+
+```
+**Interpretation:**
+A t-test was conducted to compare math scores between students below 185% of the federal poverty line and those above it. The results indicate that there is a **statistically significant** difference in mean math scores between the two groups (t = 37.84, p<2.2e-16), with students below the poverty line having lower average scores (mean = 48.13) compared to those above it (mean = 54.09). A confidence interval for the difference in means (95% CI: 5.65 to 6.27) does not include zero, further supporting the conclusion of a significant difference in math scores between the two groups.
+
+
+
+**b)** Make a plot to visualize the difference.
+
+```{r}
+#| label: 1b
+data |>
+  filter(!is.na(x1poverty185), !is.na(x1txmtscor)) |>
+  ggplot(aes(x = x1poverty185, y = x1txmtscor, fill = x1poverty185)) +
+  geom_boxplot() +
+  labs(x = "Below Poverty Line (0 = No, 1 = Yes)", y = "Math Score", title = "Math Scores by Poverty Status") +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("0" = "#0021A5",
+                               "1" = "#FA4616"))
+
+```
+**Interpretation (partially generated with Co-pilot):**
+The boxplot visualizes the distribution of math scores for students below and above 185% of the federal poverty line. The plot shows that students below the poverty line (coded as "1" or colored orange) have a lower median math score compared to those above the poverty line (coded as "0" or colored blue). The interquartile range (IQR) for students below the poverty line is also lower, indicating that their scores are generally clustered at the lower end of the scale. In contrast, students above the poverty line have a higher median and a wider IQR, suggesting greater variability in their math scores. This visual representation supports the findings from the t-test, indicating a significant difference in math scores based on poverty status. Outliers are also visible, but they do not affect the clear difference in central tendency.
+
+
+
+## Question Two
+
+**a)** Fit a logistic regression predicting postsecondary attendance using math score, sex, family income, and parental education. 
+
+> Hint: Logistic regression is what you want to use when your outcome variable is binary (0 or 1) instead of a continuous variable. You might want to Google to find out what function you need for fitting a logistic regression. 
+
+```{r}
+#| label: 2a
+
+
+regression <- glm(x4evratndclg ~ x1txmtscor + x1sex + x1famincome + x1paredu, data = data, family = binomial)
+regression
+
+```
+***Interpretation:***
+A logistic regression was conducted to predict students’ likelihood of attending college based on math scores, sex, family income, and parental education. The results indicate that: 
+- each additional point in math score increases the odds of attending college by approximately 7.4% (coefficient = 0.074), 
+- female students have higher odds of attending college compared to male students (coefficient = 0.603),
+- higher family income is associated with increased odds of attending college. For example, compared to the lowest family income, students in the highest family income category have higher odds of attending college (coefficient = 1.565), and
+- higher parental education is also positively associated with college attendance. For instance, students whose parents have a bachelor’s degree or higher have significantly higher odds of attending college compared to those whose parents have less than a high school education (coefficient = 1.557).
+
+These findings suggest that academic performance (math scores) and socioeconomic factors (family income and parental education) play significant roles in predicting postsecondary attendance. The positive coefficients for math scores and parental education indicate that higher values in these predictors are associated with increased likelihood of attending college, while the positive coefficient for sex suggests that female students are more likely to attend college than male students, holding other factors constant. It is important to note that the model used only the 12,868 students with complete data for all predictors, as 10,615 observations with missing values were excluded. 
+
+
+**b)** Create a nicely formatted output table using `stargazer` or `gtsummary` for the model from 2a. What are some significant predictors based on your model results?
+
+```{r}
+#| label: 2b
+
+summary_table <- tbl_regression(regression,
+               label = list(x1txmtscor ~ "Math Score",
+                            x1sex ~ "Sex",
+                            x1famincome ~ "Family Income",
+                            x1paredu ~ "Parental Education")) |>
+  add_significance_stars(hide_ci = FALSE, hide_p = FALSE) 
+
+summary_table
+```
+All the variables, math score, sex, family income, and parental education are statistically significant predictors of the outcome, while sex is not statistically significant at conventional levels.
+
+```{=html}
+<!--
+Once complete, turn in the .qmd file (must render successfully) and the rendered PDF to Canvas by Tuesday 12:00pm following the lesson.
+Assignments will be graded before next lesson on Wednesday in line with the grading policy outlined in the syllabus.
+-->
+```

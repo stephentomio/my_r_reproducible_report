@@ -1,0 +1,8 @@
+"0","#| label: 1a"
+"0","files <- list.files(""data/sch-test/by-school"","
+"0","                    full.names = T)"
+"0",""
+"0","for(i in files) {"
+"0","  file <- read_csv(i)"
+"0","}"
+"0",""

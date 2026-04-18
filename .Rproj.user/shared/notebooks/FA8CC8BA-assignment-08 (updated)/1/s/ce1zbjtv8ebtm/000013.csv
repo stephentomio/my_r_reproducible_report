@@ -1,0 +1,115 @@
+"0","#| label: 1d"
+"0","# FOR BINDED BEND GATE & NIAGARA"
+"0","files_bn <- list.files(""data/sch-test/by-school"","
+"0","                         full.names = T,"
+"0","                         pattern = ""bend-gate|niagara"")"
+"0",""
+"0","for(i in files_bn) {"
+"0","  file <- read_csv(i)"
+"0","  print(file)"
+"0","}"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school     year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m     [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Bend Gate  [4m1[24m980   515   281     808
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school     year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m     [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Bend Gate  [4m1[24m981   503   312     814
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school     year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m     [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Bend Gate  [4m1[24m982   514   316     816
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school     year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m     [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Bend Gate  [4m1[24m983   491   276     793
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school     year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m     [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Bend Gate  [4m1[24m984   502   310     788
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school     year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m     [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Bend Gate  [4m1[24m985   488   280     789
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school   year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m   [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Niagara  [4m1[24m980   514   292     787
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school   year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m   [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Niagara  [4m1[24m981   499   268     762
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school   year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m   [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Niagara  [4m1[24m982   507   310     771
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school   year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m   [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Niagara  [4m1[24m983   497   301     814
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school   year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m   [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Niagara  [4m1[24m984   483   311     818
+"
+"1","[38;5;246m# A tibble: 1 × 5[39m
+"
+"1","  school   year  math  read science
+"
+"1","  [3m[38;5;246m<chr>[39m[23m   [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<dbl>[39m[23m   [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m Niagara  [4m1[24m985   489   275     805
+"
+"0","data_bind <- tibble()"
+"0",""
+"0","for(i in files) {"
+"0","  file <- read_csv(i)|>"
+"0","  mutate(file_path = i)"
+"0","  data_bind <- bind_rows(data_bind, file)"
+"0","  "
+"0","}  "
+"0",""

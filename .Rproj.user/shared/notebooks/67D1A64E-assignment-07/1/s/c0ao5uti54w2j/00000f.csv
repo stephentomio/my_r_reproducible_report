@@ -1,0 +1,5 @@
+"0","#| label: 3b"
+"0","data_join |>"
+"0","  select(mission) |>"
+"0","  filter(str_detect(str_to_lower(mission), ""civic"")) |>"
+"0","  count(n())"

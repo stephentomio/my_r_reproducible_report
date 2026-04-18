@@ -1,0 +1,99 @@
+unit_Id,institution_name,award_level,cip_title,cip_code,total,men,women,model_cat
+110404,California Institute of Technology,Bachelor's degree,Computer and Information Sciences and Support Services,11,96,53,43,SCSD
+110635,University of California-Berkeley,Bachelor's degree,Computer and Information Sciences and Support Services,11,1567,1009,558,SCSD
+110644,University of California-Davis,Bachelor's degree,Computer and Information Sciences and Support Services,11,401,322,79,SCSD
+110653,University of California-Irvine,Bachelor's degree,Computer and Information Sciences and Support Services,11,773,591,182,SCSD
+110662,University of California-Los Angeles,Bachelor's degree,Computer and Information Sciences and Support Services,11,352,285,67,SCSD
+110671,University of California-Riverside,Bachelor's degree,Computer and Information Sciences and Support Services,11,386,313,73,SCSD
+110680,University of California-San Diego,Bachelor's degree,Computer and Information Sciences and Support Services,11,649,482,167,SCSD
+110705,University of California-Santa Barbara,Bachelor's degree,Computer and Information Sciences and Support Services,11,168,135,33,SCSD
+110714,University of California-Santa Cruz,Bachelor's degree,Computer and Information Sciences and Support Services,11,758,603,155,SCDD
+122931,Santa Clara University,Bachelor's degree,Computer and Information Sciences and Support Services,11,92,49,43,SCSD
+123961,University of Southern California,Bachelor's degree,Computer and Information Sciences and Support Services,11,415,270,145,SCSD
+126614,University of Colorado Boulder,Bachelor's degree,Computer and Information Sciences and Support Services,11,434,352,82,SCDD
+126775,Colorado School of Mines,Bachelor's degree,Computer and Information Sciences and Support Services,11,272,224,48,SCSD
+129020,University of Connecticut,Bachelor's degree,Computer and Information Sciences and Support Services,11,281,222,59,SCSD
+130794,Yale University,Bachelor's degree,Computer and Information Sciences and Support Services,11,161,112,49,SCDD
+130943,University of Delaware,Bachelor's degree,Computer and Information Sciences and Support Services,11,124,94,30,SCDD
+131159,American University,Bachelor's degree,Computer and Information Sciences and Support Services,11,19,13,6,SCDD
+131469,George Washington University,Bachelor's degree,Computer and Information Sciences and Support Services,11,132,82,50,SCDD
+131496,Georgetown University,Bachelor's degree,Computer and Information Sciences and Support Services,11,40,25,15,SCDD
+131520,Howard University,Bachelor's degree,Computer and Information Sciences and Support Services,11,81,50,31,SCSD
+133951,Florida International University,Bachelor's degree,Computer and Information Sciences and Support Services,11,875,692,183,SCDD
+134097,Florida State University,Bachelor's degree,Computer and Information Sciences and Support Services,11,403,273,130,SCDD
+134130,University of Florida,Bachelor's degree,Computer and Information Sciences and Support Services,11,469,346,123,DCSD
+135726,University of Miami,Bachelor's degree,Computer and Information Sciences and Support Services,11,75,53,22,SCDD
+137351,University of South Florida,Bachelor's degree,Computer and Information Sciences and Support Services,11,587,477,110,SCSD
+139658,Emory University,Bachelor's degree,Computer and Information Sciences and Support Services,11,73,53,20,SCDD
+139755,Georgia Institute of Technology-Main Campus,Bachelor's degree,Computer and Information Sciences and Support Services,11,1297,949,348,SCSD
+139959,University of Georgia,Bachelor's degree,Computer and Information Sciences and Support Services,11,280,214,66,SCSD
+144050,University of Chicago,Bachelor's degree,Computer and Information Sciences and Support Services,11,178,136,42,SCDD
+145600,University of Illinois Chicago,Bachelor's degree,Computer and Information Sciences and Support Services,11,500,387,113,SCSD
+145637,University of Illinois Urbana-Champaign,Bachelor's degree,Computer and Information Sciences and Support Services,11,669,447,222,SCSD
+147767,Northwestern University,Bachelor's degree,Computer and Information Sciences and Support Services,11,231,162,69,DCDD
+151351,Indiana University-Bloomington,Bachelor's degree,Computer and Information Sciences and Support Services,11,443,353,90,DCDD
+152080,University of Notre Dame,Bachelor's degree,Computer and Information Sciences and Support Services,11,179,115,64,DCDD
+160755,Tulane University of Louisiana,Bachelor's degree,Computer and Information Sciences and Support Services,11,15,10,5,SCSD
+162928,Johns Hopkins University,Bachelor's degree,Computer and Information Sciences and Support Services,11,138,89,49,SCSD
+163286,University of Maryland-College Park,Bachelor's degree,Computer and Information Sciences and Support Services,11,1678,1207,471,SCSD
+164924,Boston College,Bachelor's degree,Computer and Information Sciences and Support Services,11,147,98,49,SCDD
+164988,Boston University,Bachelor's degree,Computer and Information Sciences and Support Services,11,361,256,105,DCDD
+165015,Brandeis University,Bachelor's degree,Computer and Information Sciences and Support Services,11,51,34,17,SCDD
+166027,Harvard University,Bachelor's degree,Computer and Information Sciences and Support Services,11,184,119,65,SCSD
+166629,University of Massachusetts-Amherst,Bachelor's degree,Computer and Information Sciences and Support Services,11,489,391,98,SCDD
+166683,Massachusetts Institute of Technology,Bachelor's degree,Computer and Information Sciences and Support Services,11,342,204,138,SCSD
+167358,Northeastern University,Bachelor's degree,Computer and Information Sciences and Support Services,11,762,531,231,SCDD
+168148,Tufts University,Bachelor's degree,Computer and Information Sciences and Support Services,11,177,104,73,DCDD
+168421,Worcester Polytechnic Institute,Bachelor's degree,Computer and Information Sciences and Support Services,11,237,193,44,SCSD
+170976,University of Michigan-Ann Arbor,Bachelor's degree,Computer and Information Sciences and Support Services,11,1354,942,412,DCDD
+171100,Michigan State University,Bachelor's degree,Computer and Information Sciences and Support Services,11,402,309,93,SCSD
+174066,University of Minnesota-Twin Cities,Bachelor's degree,Computer and Information Sciences and Support Services,11,751,567,184,DCDD
+179867,Washington University in St Louis,Bachelor's degree,Computer and Information Sciences and Support Services,11,235,164,71,SCSD
+182670,Dartmouth College,Bachelor's degree,Computer and Information Sciences and Support Services,11,103,77,26,SCSD
+185828,New Jersey Institute of Technology,Bachelor's degree,Computer and Information Sciences and Support Services,11,526,411,115,SCDD
+186131,Princeton University,Bachelor's degree,Computer and Information Sciences and Support Services,11,213,129,84,SCDD
+186371,Rutgers University-Camden,Bachelor's degree,Computer and Information Sciences and Support Services,11,34,26,8,SCDD
+186380,Rutgers University-New Brunswick,Bachelor's degree,Computer and Information Sciences and Support Services,11,1131,871,260,SCDD
+186399,Rutgers University-Newark,Bachelor's degree,Computer and Information Sciences and Support Services,11,88,64,24,SCSD
+186867,Stevens Institute of Technology,Bachelor's degree,Computer and Information Sciences and Support Services,11,205,162,43,SCSD
+190150,Columbia University in the City of New York,Bachelor's degree,Computer and Information Sciences and Support Services,11,419,263,156,DCDD
+190415,Cornell University,Bachelor's degree,Computer and Information Sciences and Support Services,11,693,384,309,DCDD
+191241,Fordham University,Bachelor's degree,Computer and Information Sciences and Support Services,11,98,59,39,SCDD
+193900,New York University,Bachelor's degree,Computer and Information Sciences and Support Services,11,748,459,289,DCDD
+194824,Rensselaer Polytechnic Institute,Bachelor's degree,Computer and Information Sciences and Support Services,11,260,215,45,SCSD
+195003,Rochester Institute of Technology,Bachelor's degree,Computer and Information Sciences and Support Services,11,585,485,100,SCSD
+195030,University of Rochester,Bachelor's degree,Computer and Information Sciences and Support Services,11,109,75,34,SCDD
+196079,Binghamton University,Bachelor's degree,Computer and Information Sciences and Support Services,11,164,126,38,SCSD
+196088,University at Buffalo,Bachelor's degree,Computer and Information Sciences and Support Services,11,321,267,54,SCDD
+196097,Stony Brook University,Bachelor's degree,Computer and Information Sciences and Support Services,11,390,317,73,SCSD
+196413,Syracuse University,Bachelor's degree,Computer and Information Sciences and Support Services,11,240,158,82,SCSD
+197708,Yeshiva University,Bachelor's degree,Computer and Information Sciences and Support Services,11,48,36,12,SCSD
+198419,Duke University,Bachelor's degree,Computer and Information Sciences and Support Services,11,274,168,106,SCDD
+199120,University of North Carolina at Chapel Hill,Bachelor's degree,Computer and Information Sciences and Support Services,11,435,258,177,SCDD
+199193,North Carolina State University at Raleigh,Bachelor's degree,Computer and Information Sciences and Support Services,11,373,297,76,SCSD
+199847,Wake Forest University,Bachelor's degree,Computer and Information Sciences and Support Services,11,40,25,15,SCDD
+201645,Case Western Reserve University,Bachelor's degree,Computer and Information Sciences and Support Services,11,116,89,27,SCDD
+211440,Carnegie Mellon University,Bachelor's degree,Computer and Information Sciences and Support Services,11,279,148,131,DCDD
+212054,Drexel University,Bachelor's degree,Computer and Information Sciences and Support Services,11,372,284,88,SCSD
+213543,Lehigh University,Bachelor's degree,Computer and Information Sciences and Support Services,11,163,115,48,DCDD
+214777,Pennsylvania State University-Main Campus,Bachelor's degree,Computer and Information Sciences and Support Services,11,1219,904,315,SCSD
+215062,University of Pennsylvania,Bachelor's degree,Computer and Information Sciences and Support Services,11,240,158,82,SCSD
+215293,University of Pittsburgh-Pittsburgh Campus,Bachelor's degree,Computer and Information Sciences and Support Services,11,459,313,146,SCSD
+216597,Villanova University,Bachelor's degree,Computer and Information Sciences and Support Services,11,60,41,19,DCSD
+217156,Brown University,Bachelor's degree,Computer and Information Sciences and Support Services,11,282,184,98,SCDD
+217882,Clemson University,Bachelor's degree,Computer and Information Sciences and Support Services,11,209,181,28,SCDD
+221999,Vanderbilt University,Bachelor's degree,Computer and Information Sciences and Support Services,11,169,120,49,SCSD
+223232,Baylor University,Bachelor's degree,Computer and Information Sciences and Support Services,11,26,21,5,SCDD
+227757,Rice University,Bachelor's degree,Computer and Information Sciences and Support Services,11,163,119,44,SCDD
+228246,Southern Methodist University,Bachelor's degree,Computer and Information Sciences and Support Services,11,85,59,26,SCDD
+228723,Texas A & M University-College Station,Bachelor's degree,Computer and Information Sciences and Support Services,11,576,437,139,SCDD
+228778,The University of Texas at Austin,Bachelor's degree,Computer and Information Sciences and Support Services,11,525,361,164,SCDD
+228875,Texas Christian University,Bachelor's degree,Computer and Information Sciences and Support Services,11,67,44,23,SCSD
+231624,William & Mary,Bachelor's degree,Computer and Information Sciences and Support Services,11,93,58,35,SCDD
+233921,Virginia Polytechnic Institute and State University,Bachelor's degree,Computer and Information Sciences and Support Services,11,517,412,105,SCSD
+234076,University of Virginia-Main Campus,Bachelor's degree,Computer and Information Sciences and Support Services,11,337,257,80,DCDD
+236948,University of Washington-Seattle Campus,Bachelor's degree,Computer and Information Sciences and Support Services,11,1061,601,460,SCSD
+239105,Marquette University,Bachelor's degree,Computer and Information Sciences and Support Services,11,48,35,13,SCSD
+240444,University of Wisconsin-Madison,Bachelor's degree,Computer and Information Sciences and Support Services,11,691,563,128,DCDD
+243744,Stanford University,Bachelor's degree,Computer and Information Sciences and Support Services,11,341,235,106,SCSD
+243780,Purdue University-Main Campus,Bachelor's degree,Computer and Information Sciences and Support Services,11,926,708,218,SCSD

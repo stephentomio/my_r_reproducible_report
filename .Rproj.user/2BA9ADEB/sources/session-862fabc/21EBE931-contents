@@ -1,0 +1,211 @@
+---
+title: Assignment 03
+author: Stephen Ogunnubi
+format: pdf
+date: 06 February 2026
+---
+
+Use the `hsls_small.csv` data set from the lesson to answer the following questions
+
+- Throughout, you **should** account for missing values by dropping them
+
+> Hint: You're going to need the [code book](https://nces.ed.gov/datalab/onlinecodebook) to identify the necessary variables
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+library(tidyverse)
+data <- read_csv("data/hsls-small.csv")
+```
+
+## Question One
+
+**a)** Compute the average test score by region
+
+
+```{r}
+#| label: 1a
+filtered_mathscore_data <- data |>
+  filter(!(x1txmtscor == -8))
+
+ regional_avg <- filtered_mathscore_data |>
+  group_by(x1region) |>
+  summarize(avg_test_score = mean(x1txmtscor))
+ 
+ regional_avg
+```
+
+\begin{center} Regional Average Table \end{center}
+
+| Region          | Average Test Score  | 
+|:---------------:|:-------------------:|
+|  1 = Northeast  | 52.17307	          |    
+|  2 = Midwest    | 51.22638	          |      
+|  3 = South      | 51.03639	          |     
+|  4 = West       | 50.14789	          |     
+
+
+
+
+**b)** Join back into the full data frame
+
+```{r}
+#| label: 1b
+#filtered_score_data
+#regional_avg
+
+data_with_regional_avg <- filtered_mathscore_data |>
+  left_join(regional_avg, by = "x1region")
+print(data_with_regional_avg)
+
+```
+
+
+
+**c)** Compute the difference between each student's test score and that of the region
+
+```{r}
+#| label: 1c
+data_with_regional_avg |>
+  mutate(score_diff = x1txmtscor - avg_test_score)
+```
+
+
+
+**d)** Finally, show the mean of these differences by region
+
+> Hint: If you think about it, this should probably be a very very small number...
+
+```{r}
+#| label: 1d
+data_with_regional_avg |>
+  mutate(score_diff = x1txmtscor - avg_test_score) |>
+  group_by(x1region) |>
+  summarize(regional_mean_diff = mean(score_diff))
+
+```
+\begin{center} Score Difference Table \end{center}
+
+| Region               | Regional Mean Diff | 
+|:--------------------:|:------------------:|
+|  1 = Northeast       | 5.183485e-16	      |    
+|  2 = Midwest         | -1.060512e-16	    |      
+|  3 = South           | 2.061839e-15	      |     
+|  4 = West            | -1.820371e-16      |   
+
+
+
+**e)** Optional: Do all of the above steps in one piped chain of commands
+
+```{r}
+#| label: 1e
+
+#Even though I can do this, I choose to skip it for now to avoid more confusion, at least for now
+```
+
+
+## Question Two
+
+**a)** Compute the average test score by region and family income level
+
+```{r}
+#| label: 2a
+filtered_family_income <- data |>
+  filter(!x1txmtscor == -8, !x1famincome %in% c(-8, -9))
+
+regionalfamincome_avg <- filtered_family_income |>
+  group_by(x1region, x1famincome) |>
+  summarize(as_by_region_famincome= mean(x1txmtscor))
+
+
+labeled_regionalfamincome_avg <- regionalfamincome_avg |>
+  mutate(x1region = recode(x1region, `1` = "Northeast", `2` = "Midwest", `3` = "South", `4` = "West"))
+  
+labeled_regionalfamincome_avg
+
+```
+
+
+
+**b)** Join that average score back to the full data frame
+
+> Hint: You can join on more than one key using `c()`
+
+```{r}
+#| label: 2b
+
+  data_with_regional_famincome <- left_join(filtered_family_income, regionalfamincome_avg, by = c("x1region", "x1famincome")) 
+
+data_with_regional_famincome
+```
+
+**c)** Optional: Do all of the above steps in one piped chain of commands
+
+```{r}
+#| label: 2c
+
+#Even though I can do this, I choose to skip it for now to avoid more confusion, at least for now
+
+```
+
+## Question Three
+
+**a)** Select the following variables from the full data set
+
+- `stu_id`
+- `x1stuedexpct`
+- `x1paredexpct`
+- `x4evratndclg`  
+
+```{r}
+#| label: 3a
+#missing values are:
+#x1stuedexpct: -8, 11
+#x1paredexpct: -9, -8, 11
+#x4evratndclg: -8
+
+reduced_dataframe <- data |>
+  select(stu_id, x1stuedexpct, x1paredexpct, x4evratndclg)
+
+filtered_reduced_dataframe <- reduced_dataframe |>
+  filter(!x1stuedexpct %in% c(-8, 11), !x1paredexpct %in% c(-8, -9, 11), !x4evratndclg == -8)
+  
+reduced_dataframe #the reduced dataframe with the missing values
+filtered_reduced_dataframe #the one that excludes the missing values
+```
+
+**b)** From this reduced data frame, reshape the data frame so that it is long in educational expectations
+
+- As in, each observation should have two rows, one for each educational expectation type
+
+*e.g. (your column names and values may be different)*
+
+
+| stu_id | expect_type  | expectation | x4evratndclg |
+|:------:|:------------:|:-----------:|:------------:|
+|  0001  | x1stuedexpct |      6      |      1       |
+|  0001  | x1paredexpct |      7      |      1       |
+|  0002  | x1stuedexpct |      5      |      1       |
+|  0002  | x1paredexpct |      5      |      1       |
+
+
+
+```{r}
+#| label: 3b
+filtered_reduced_dataframe |>
+pivot_longer(cols = c ("x1stuedexpct", "x1paredexpct"),
+             names_to = "expectation_type",
+             values_to = "expectation")
+             
+             
+```
+
+
+```{=html}
+<!--
+Once complete, turn in the .qmd file (must render successfully) and the rendered PDF to Canvas by Tuesday 12:00pm following the lesson.
+Assignments will be graded before next lesson on Wednesday in line with the grading policy outlined in the syllabus.
+-->
+```

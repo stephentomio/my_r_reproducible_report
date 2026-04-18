@@ -1,0 +1,128 @@
+---
+title: Assignment 4 (Data Visualization I)
+author: Stephen Ogunnubi
+date: 2026/02/16
+format: pdf
+
+---
+
+Use the `hsls-small.dta` data set (the version used in this class) make plots that help answer each of the following questions
+
+- Throughout, you **should** account for missing values by dropping them
+- Do not worry about axis labels or other visual elements, that is covered next week
+
+> Hint: You're going to need the [code book](https://nces.ed.gov/datalab/onlinecodebook) to identify the necessary variables
+
+Also note, your final project proposals are due this week as well
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+library(tidyverse)
+library(haven)
+read_dta("data/hsls-small.dta")
+```
+
+## Question One
+
+**a)** How does student socioeconomic status differ between students who ever attended college and those who did not?
+
+```{r}
+#| label: 1a
+data <- read_dta("data/hsls-small.dta")
+
+data_1a <- data |>
+  select(x1ses, x4evratndclg) |>
+  drop_na()
+
+data_1a |>
+  group_by(x4evratndclg) |>
+  summarize(x1ses)
+
+## [Box Plot] 
+ggplot(data_1a,
+      mapping = aes(x = factor(x4evratndclg),
+                    y = x1ses,
+                    fill = factor(x4evratndclg))) +
+geom_boxplot()
+
+
+
+## [Histogram] 
+ggplot(data_1a) +
+  geom_histogram(aes(x4evratndclg),
+                 color = "black",
+                 fill = "blue"
+  )
+
+```
+**Interpretation/Explanation:** 
+Given that the two variables in question are **continuous** and **categorical**, the best visualization type will be a box plot or grouped-box plot (going by last class' discussion). I tried the histogram for the sake of viewing it in another way. This boxplot shows that on average, students who attended college come from higher socioeconomic backgrounds. The plot also shows that there are high positive outliers in both groups of students who attended college and those who didn't. That is, there are a lot of students in the 'not attended college' group who came from high socio-ecomonic background and some students who attended college who came from the a higher socio-economic range of students who attended college.  The plot also reveals that the 'not attended college' group has an interquartile range that is concentrated at the lower socio-economic values.
+
+
+## Question Two
+
+**a)** How do educational expectations (of both students and parents) differ by high school completion status?
+
+> Hint: You will want to borrow some code from last week's assignment here
+
+```{r}
+#| label: 2a
+data_2a <- data |>
+  select(stu_id, x1stuedexpct, x1paredexpct, x4hscompstat) |>
+  filter(!c(x1stuedexpct == 11), (!x1paredexpct == 11)) |>
+  drop_na()
+
+
+data2a_long <- data_2a |>
+  pivot_longer(
+    cols = c(x1stuedexpct, x1paredexpct),
+    names_to = "expectation_type",
+    values_to = "expectation"
+  )
+  
+ggplot(data2a_long,
+       mapping = aes(x = factor(x4hscompstat),
+                     y = expectation,
+                     fill = factor(expectation_type))) +
+                       
+      geom_boxplot()
+                    
+
+
+```
+**Interpretation/Explanation:** 
+A box plot is still used for this question because the variables involved are a mix of continuous and categorical variables. Going by the grouped box plot, it can be seen that the parent and student earning (or who earned a Diploma) had or reported similar expectations. The same also applies to to those earning (or who earned) a GED or equivalent (in terms of similar expectation), but then, they have lower educational expectations than diploma earners. Students without a high school credential tend to have substantially lower expectations with a very clear variability in expectations of parents and students. 
+
+## Question Three
+
+**a)** What is the relationship between student socioeconomic status and math test score?
+
+```{r}
+#| label: 3a
+
+data_3a <- data |>
+  select(stu_id, x1txmtscor, x1ses) |>
+  drop_na()
+
+ggplot(data_3a) +
+  geom_point(mapping = aes(x = x1ses, 
+                           y = x1txmtscor,
+                           col = "red",
+                           alpha = 0.1
+                          
+                           )) 
+
+```
+
+**Interpretation/Explanation:** 
+A scatter plot is more appropiate here because the variables in question are continuous variables. The visual observation of the scatter plot suggests that the relationship between student socioeconomic status and math test score is ***positively correlated***. This is evident with the upward trend of the data points, suggesting that as socio-economic status increases, math scores tend to increase. Meaning students with low SES tend to have lower math scores while students with high SES tend to have higher math scores. While this is what can be seen from the broad overview of the scatter plot, there may be some more variations to how this actually plays out when viewed more critically. 
+
+```{=html}
+<!--
+Once complete, turn in the .qmd file (must render successfully) and the rendered PDF to Canvas by Tuesday 12:00pm following the lesson.
+Assignments will be graded before next lesson on Wednesday in line with the grading policy outlined in the syllabus.
+-->
+```

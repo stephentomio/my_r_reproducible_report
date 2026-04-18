@@ -1,0 +1,7 @@
+"0","#| label: 3c"
+"0","data_join |>"
+"0","  select(unitid, instnm, stabbr, mission) |>"
+"0","  filter(str_detect(str_to_lower(mission), ""future"")) |>"
+"0","  group_by(stabbr) |>"
+"0","  summarize(schools_with_future = n(), .groups = ""drop"") |>"
+"0","  arrange(desc(schools_with_future))"

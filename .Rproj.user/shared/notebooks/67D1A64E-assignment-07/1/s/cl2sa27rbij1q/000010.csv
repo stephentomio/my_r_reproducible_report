@@ -1,0 +1,2 @@
+"0","#| label: 1a"
+"0","data_join <- left_join(data1, data2, by = ""unitid"")"

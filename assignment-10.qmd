@@ -1,0 +1,139 @@
+---
+title: "Assignment 10: Maps & Spatial Data (Feat. APIs)"
+author: "Stephen Ogunnubi"
+date: today
+format: pdf
+---
+
+For this week's assignment, you have two options, make another map similar to the one we made in class, or, make a map you can use in your final project
+
+## Option One
+
+Using the `tidycensus` package and code from this lesson, make a different point map following the instructions below:
+
+1.  Modify the `tidycensus` code to download data for a different geography **and** a different variable
+2.  Make a new base map
+3.  Use the same academic libraries IPEDS data (or another IPEDS file if you want) to plot points on your new base map that change `aes()` based on a new variable
+
+```{r}
+#| label: option1-setup
+#| echo: true
+#| message: false
+#| warning: false
+library(tidyverse)
+library(sf)
+library(tidycensus)
+library(tigris)
+
+```
+
+
+
+```{r}
+#| label: option1-census&map(Q1-2)
+#| echo: false
+#| message: false
+#| warning: false
+
+
+df_census <- get_acs(geography = "county",
+                     state = "IA",
+                     year = 2022,
+                     variables = "DP02_0066PE", # Pop >=25 with Graduate or Professional Degree
+                     output = "wide",
+                     geometry = TRUE, 
+                     progress_bar = FALSE) # learnt this on Google to turn off the progress bar that 
+                                          # was showing up in the console and making my rendered pdf weridly long
+
+## checking CRS for dataframe
+st_crs(df_census) 
+
+## transforming the CRS to 4326
+df_census <- df_census |>
+  st_transform(crs = 4326)
+
+## checking CRS for dataframe again to confirm that it changed from NAD93 to EPSG:4326
+st_crs(df_census) 
+
+base_map <- ggplot() +
+  geom_sf(data = df_census,
+          aes(fill = DP02_0066PE),
+          color = "black",
+          size = 0.1) +
+  labs(fill = str_wrap("Percent Population with Graduate or Professional Degree", 2)) +
+  scale_fill_gradient(low = "#FFCD00", high = "#806700") +
+  theme_minimal()
+
+## calling base map 
+base_map
+```
+
+```{r}
+#| label: option1-points(Q3)
+#| echo: true
+#| message: false
+#| warning: false
+
+
+## reading in IPEDS data
+df_ipeds <- read_csv("data/mapping-api-data.csv")
+
+## checking CRS for dataframe
+st_crs(df_ipeds) 
+
+
+# converting coordinates columns into a true geometry column
+df_ipeds <- df_ipeds |> 
+  st_as_sf(coords = c("LONGITUD", "LATITUDE"), crs = 4326)
+
+## checking CRS for dataframe again to confirm that it changed from NAD93 to EPSG:4326
+st_crs(df_ipeds) 
+
+point_map <- base_map +
+  geom_sf(data = df_ipeds |> filter(FIPS == 19), # to plot colleges in Iowa
+          aes(size = LPBOOKS),
+          alpha = 0.8,
+          shape = 21, 
+          fill = "black", 
+          color = "white") + 
+  scale_size_continuous(
+  labels = scales::label_number(scale = 1e-6, suffix = "M", accuracy = 0.1)
+) + # learnt this from Google to make the size labels more readable by converting them to millions and adding an M suffix
+  labs(size = "Number of Books in Library")
+
+## show new map
+point_map
+
+
+```
+
+
+
+
+
+
+
+
+
+
+## Option Two
+
+Using data from your final project (plus `tidycensus` and/or `tigris` as needed) make a map following the guidance from the lesson. This will take a bit more time now, but, if it makes sense for your final project it might save you time later.
+    
+- Note: It still needs to be a `geom_sf()`
+
+> Hint: The main challenge will be working out how to either convert you data to spatial data or merge it with existing spatial data
+
+```{r}
+#| label: option2
+
+
+```
+
+
+```{=html}
+<!--
+Once complete, turn in the .qmd file (must render successfully) to Canvas by Tuesday 12:00pm following the lesson.
+Assignments will be graded before next lesson on Wednesday in line with the grading policy outlined in the syllabus.
+-->
+```

@@ -1,0 +1,89 @@
+---
+title: "Assignment 5: ggplot2 Challenge"
+author: "Stephen Ogunnubi"
+date: Sunday, Feb 22, 2026
+format: pdf
+---
+This week, your assignment is to use the `ggplot2-challenge-data.csv` (download from the class site) to recreate the challenge plot
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+library(tidyverse)
+library(ggplot2)
+library(patchwork)
+```
+
+## Question One
+
+**a)** Recreate the challenge plot using the data provided on the assignment page of the class website 
+
+To successfully complete the assignment, write ggplot2 code that creates a plot that closely resembles the below plot
+ 
+-   For the full 5 points, the information portrayed needs to be identical with _reasonably_ similar aesthetics
+
+> Hint: the data is already cleaned, but, there are still a couple of data wrangling tasks you'll need to do before you can make the plot
+
+```{r}
+#| label: 1a
+data <- read_csv("data/ggplot2-challenge-data.csv")
+
+prop_labels <- c(
+  "inst_prop" = "Instruction",
+  "rsch_prop" = "Research",
+  "serv_prop" = "Student Services"
+)
+
+plot_data <- data |>
+  filter(CONTROL %in% c(1,2,3)) |>
+  mutate(
+    sector = case_when(
+      CONTROL == 1 ~ "Public",
+      CONTROL == 2 ~ "Non-Profit",
+      CONTROL == 3 ~ "For-Profit"
+    )
+  ) |>
+  pivot_longer(
+    cols = c(inst_prop, rsch_prop, serv_prop),
+    names_to = "prop_type",
+    values_to = "prop_value"
+  ) |>
+  mutate(prop_type = recode(prop_type, !!!prop_labels))
+
+ggplot(plot_data, aes(x = prop_value, fill = prop_type)) +
+  geom_density(alpha = 0.75) +
+  facet_wrap(~ sector, ncol = 2) +
+  scale_y_continuous(
+    limits = c(0, 12),
+    breaks = seq(0, 12, 4)
+  ) +
+  scale_fill_manual(values = c(
+    "Instruction" = "#E64B35",
+    "Research" = "#3C5488",
+    "Student Services" = "#00A087"
+  )) +
+  labs(
+    x = NULL,
+    y = "Density",
+    fill = "Type of Spending",
+    title = "Ratio of Spending on Instruction, Student Services, and Research",
+    subtitle = "Differences Across Public, Non-Profit, and For-Profit Colleges",
+    caption = "Proportion of Spending"
+  ) +
+  theme_bw() +
+  theme(
+    panel.spacing = unit(0.8, "lines"),
+    plot.caption = element_text(hjust = 0.5)
+  )
+
+```
+
+
+```{=html}
+<!--
+Once complete, turn in the .qmd file (must render successfully) and the rendered PDF to Canvas by Tuesday 12:00pm following the lesson.
+Assignments will be graded before next lesson on Wednesday in line with the grading policy outlined in the syllabus.
+-->
+```

@@ -1,0 +1,6 @@
+"0","#| label: 2b"
+"0",""
+"0","data_join |>"
+"0","  select(chfnm) |>"
+"0","  filter(str_detect(str_to_lower(chfnm), ""ph\\.?d\\.?"")) |>"
+"0","  count(chfnm)"

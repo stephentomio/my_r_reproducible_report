@@ -1,0 +1,7 @@
+"0","earned_hscred <- hsls[hsls$x4hscompstat %in% c(1, 2), ]"
+"0",""
+"0","mean(earned_hscred$x4hscompstat == 2, na.rm = TRUE) * 100"
+"1","[1]"
+"1"," 4.21167"
+"1","
+"

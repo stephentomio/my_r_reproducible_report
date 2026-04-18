@@ -1,0 +1,7 @@
+"0","#| label: 1a"
+"0",""
+"0","newdata <- data |>"
+"0","  filter(!x1txmtscor == -8)"
+"0",""
+"0","newdata |>"
+"0","  summarize(mean(x1txmtscor))"

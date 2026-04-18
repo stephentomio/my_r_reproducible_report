@@ -1,0 +1,2 @@
+"0","hsls <- read.csv(""data/hsls-small.csv"", stringsAsFactors = FALSE)"
+"0",""

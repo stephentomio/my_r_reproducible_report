@@ -1,0 +1,176 @@
+---
+title: "Examining the Degree Pathways for the Computer Science Bachelor’s programs across US Colleges and Universities"
+author: "Stephen Ogunnubi"
+format: pdf
+date: today
+editor: visual
+---
+
+# Overview
+
+My project will be centered on examining and understanding how institutional contexts shape the structure and delivery of computer science (CS) bachelor’s education in the US. Using the 2026 US News and World Reports’ Top 100 institutions as case study, this project seeks to study computer science (CS) undergraduate programs to understand how institutional contexts shape the ***structure*** (in terms of *where the program domiciled*) and ***delivery*** (in terms of *degree awarded*) of CS bachelor’s education. Given that the computer science bachelor’s program is one of the most highly sought after, popular, and rigorous programs in the US with about 3 to 3.5% of undergraduate students in the US pursuing a degree in computer science [NCES, 2022](https://nces.ed.gov/programs/coe/indicator/cta) and it's degree earners increasing more than any other field [(NSCRC, 2024)](https://www.studentclearinghouse.org/nscblog/computer-science-has-highest-increase-in-bachelors-earners/), the cruciality of this study cannot be overemphasized. The results of this study will be relevant to students, parents, institutions, and employers as it would provide more insight on the vague nuances that surround how the CS bachelor’s program is operationalized in various institutions in the US.
+
+# Background
+
+Computer science bachelor’s program is one of the most highly sought after, popular, and rigorous programs in the US. About 3 to 3.5% of undergraduate students in the US are pursuing a degree in computer science [NCES, 2022](https://nces.ed.gov/programs/coe/indicator/cta). In 2024, the [National Student Clearinghouse Research Center](https://www.studentclearinghouse.org/nscblog/computer-science-has-highest-increase-in-bachelors-earners/) reported that the number of bachelor’s degree earners increased more in computer and information sciences than any other field as it counts as a top 10 major fields of study in the US. Despite the hype, little to nothing is said about the differences in the CS bachelor’s degree types nor are there substantial research that focus on the dynamics of how institutional contexts shape the structure of CS program and what this means for students and employers. Using the 2026 US News and World Reports’ Top 100 institutions as case study, this study seeks to examine computer science (CS) undergraduate program structures to understand how institutional contexts shape the structure and delivery (in terms of degree awarded) of CS bachelor’s education. The results of this study will be relevant to students, parents, institutions, and employers as it would provide more insight on the vague nuances that surround how the CS bachelor’s program is operationalized in various institutions in the US.
+
+## Variables
+
+-   IV: Institutional Context
+-   DV: Structure and Delivery of CS Bachelor’s Program
+
+# Data
+
+### **A. IPEDS Data**
+
+The [*IPEDS Data*](https://nces.ed.gov/ipeds/use-the-data), a publicly available data, is one of the two major dataset that will be used for this project. Within IPEDS, the specific data-sets and files that will be used are the 2023/24 **completions**, **institutional characteristics**, and **finance** data-sets. The justification for the utilization of these dataset is that they establish a solid framework that can help us explain the independent variable - institutional context. Another data collected from each institution's websites will be used to explain the dependent variables - structure and delivery of the CS bachelor's program. In summary, the IPEDS dataset below embodies the first data that will be used for this project:
+
+-   2023/24 Completions
+
+    -   Male Enrolment
+    -   Female Enrollment
+    -   Total Enrollment
+
+-   2023/24 Institutional Characteristics
+
+    -   Carnegie (i.e.colleges and universities in the United States that are degree-granting and accredited by an agency recognized by the U.S. Secretary of Education.)
+    -   Locale (i.e. Urbanicity)
+    -   Control (i.e. whether the institution is public, private for-profit, or private non-profit)
+    -   UGOffer (i.e. Undergraduate Offerings - indicating whether the institution offers undergraduate degrees)
+
+-   Finance (The most recent finance data available will be used, which is the 2022/23 finance data-set)
+
+### **B. Institutional Web Content Data**
+
+Another data that will be used in combination with the IPEDS data is the web content data that I have already collected and analyzed to develop the four CS models. This data was collected from the official websites of the USNews Top 100 universities and colleges and the respective institutions. The data collection process involved systematically reviewing the web content of each institution to identify and extract relevant information about their CS bachelor’s programs, including the operational structure (e.g., whether housed in a single college or multiple colleges) and the types of degrees offered (e.g., B.A., B.S., B.Eng.). This web content data has been instrumental in identifying the **four distinct models of CS bachelor’s programs** across U.S. colleges and universities, which will be further explored and analyzed in this project. The models are:
+
+-   Different Colleges Different Degrees (DCDD)
+-   Different Colleges Same Degree (DCSD)
+-   Same College Different Degrees (SCDD)
+-   Same College Same Degree (SCSD)
+
+These models help us explain our dependent variable - 'structure and delivery of CS programs'. See @Fig-model-dist for an example of how it shows the gender distribution per model
+
+```{r}
+library(tidyverse)
+library(dplyr)
+#| echo: FALSE
+#| message: false
+
+# Q2A: Read in at least one data file you intend to use for your final project
+CS_data <- read_csv("final_project_data/CSData.csv")
+IC_data <- read_csv("final_project_data/hd2023_data_stata.csv")
+Public_financedata <- read_csv("final_project_data/Finance_Data_Public.csv")
+Private_NFP_financedata <- read_csv("final_project_data/Finance_Data_Private_Not-For-Profit.csv")
+```
+
+```{r}
+#| echo: FALSE
+#| message: false
+## ---------------------------
+##' [Cleaning Last all other datasets to fit the 100 institutions in the USNews Top 100 list before joining them together for analysis]
+## ---------------------------
+IC_data <- IC_data |>
+  select(UNITID, CARNEGIE, LOCALE, CONTROL, UGOFFER) |>
+  filter(UNITID %in% CS_data$unit_Id)
+
+Public_financedata <- Public_financedata |>
+  select(UnitID, GASB) |>
+  filter(UnitID %in% CS_data$unit_Id)
+ 
+Private_NFP_financedata <- Private_NFP_financedata |>
+  select(UnitID, FASB) |>
+  filter(UnitID %in% CS_data$unit_Id) 
+```
+
+```{r}
+#| echo: FALSE
+#| message: false
+## ---------------------------
+##' [Joining the datasets together for analysis]
+## ---------------------------
+
+combined_data <- CS_data |>
+  left_join(IC_data, by = c("unit_Id" = "UNITID")) |>
+  left_join(Public_financedata, by = c("unit_Id" = "UnitID")) |>
+  left_join(Private_NFP_financedata, by = c("unit_Id" = "UnitID"))
+```
+
+```{r}
+#| label: fig-model-dist
+#| fig-cap: "Gender Distribution by Model Category"
+library(ggplot2)
+#| echo: FALSE
+#| message: false
+# Q2B: Include a plot showing the distribution of your primary outcome/variable of interest. 
+
+data_summary <- combined_data |>
+  group_by(model_cat) |>
+  summarise(
+    total_men = sum(men, na.rm = TRUE),
+    total_women = sum(women, na.rm = TRUE),
+    total_students = sum(total, na.rm = TRUE)
+  ) |>
+  mutate(
+    percent_men = total_men / total_students * 100,
+    percent_women = total_women / total_students * 100
+  )
+
+
+data_long <- data_summary |>
+  select(model_cat, percent_men, percent_women) |>
+  pivot_longer(
+    cols = starts_with("percent"),
+    names_to = "gender",
+    values_to = "percentage"
+  )
+
+data_long <- data_long |>
+  mutate(gender = recode(gender,
+                 "percent_men" = "Men",
+                 "percent_women" = "Women"))
+
+
+ggplot(data_long, aes(x = model_cat, 
+                    y = percentage, 
+                    fill = gender)) +
+  geom_bar(stat = "identity", 
+           position = position_dodge(width = 0)) +
+  labs(title = "Gender Distribution by Model Category",
+       x = "Model Category",
+       y = "Percentage",
+       fill = "Gender") +
+  theme_minimal() +
+  scale_fill_manual(values = c("Men" = "blue3",
+                               "Women" = "orange2"))
+
+```
+
+```{r}
+library(knitr)
+# Q2C: Choose a categorical variable in your dataset, get the counts and percentages in each category (a Data Viz I throwback), and turn that into a nicely formatted kable()
+
+# get the percentage of institutions by CONTROL
+
+combined_data1 <- combined_data |>
+  mutate(
+    CONTROL = factor(CONTROL,
+                     levels = c(1,2,3),
+                     labels = c("Public",
+                                "Private Nonprofit",
+                                "Private For-Profit"))
+  )
+
+
+combined_data1 |>
+  count(CONTROL) |>
+  mutate("Percent" = n/sum(n) * 100) |>
+  rename(
+    `Institution Type` = CONTROL,
+    `Count` = n
+  ) |>
+  kable (caption = "Distribution of Institutions by Institution Type",
+         digits = 2)
+
+```
+

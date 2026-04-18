@@ -1,0 +1,8 @@
+"0",""
+"0","below_185 <- hsls[hsls$x1poverty185 == 1, ]"
+"0",""
+"0","median(below_185$x1famincome, na.rm = TRUE)"
+"1","[1]"
+"1"," 2"
+"1","
+"

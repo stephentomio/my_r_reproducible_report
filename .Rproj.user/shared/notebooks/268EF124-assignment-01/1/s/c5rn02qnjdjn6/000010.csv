@@ -1,0 +1,6 @@
+"0","#| label: 2c
+library(tidyverse)
+data_ipeds <- read_csv(""data/ef2024cp.csv"") #Used copilot to generate this line
+data_ipeds
+"
+"0",""

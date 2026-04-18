@@ -1,0 +1,76 @@
+"0","#| label: option1-points(Q3)"
+"0","#| echo: true"
+"0","#| message: false"
+"0","#| warning: false"
+"0",""
+"0",""
+"0","## reading in IPEDS data"
+"0","df_ipeds <- read_csv(""data/mapping-api-data.csv"")"
+"0",""
+"0","## checking CRS for dataframe"
+"0","st_crs(df_ipeds) "
+"1","Coordinate Reference System:"
+"1"," NA
+"
+"0","# converting coordinates columns into a true geometry column"
+"0","df_ipeds <- df_ipeds |> "
+"0","  st_as_sf(coords = c(""LONGITUD"", ""LATITUDE""), crs = 4326)"
+"0",""
+"0","## checking CRS for dataframe again to confirm that it changed from NAD93 to EPSG:4326"
+"0","st_crs(df_ipeds) "
+"1","Coordinate Reference System:"
+"1","
+"
+"1","  User input:"
+"1"," "
+"1","EPSG:4326"
+"1"," "
+"1","
+"
+"1","  wkt:
+"
+"1",""
+"1","GEOGCRS[""WGS 84"",
+    ENSEMBLE[""World Geodetic System 1984 ensemble"",
+        MEMBER[""World Geodetic System 1984 (Transit)""],
+        MEMBER[""World Geodetic System 1984 (G730)""],
+        MEMBER[""World Geodetic System 1984 (G873)""],
+        MEMBER[""World Geodetic System 1984 (G1150)""],
+        MEMBER[""World Geodetic System 1984 (G1674)""],
+        MEMBER[""World Geodetic System 1984 (G1762)""],
+        MEMBER[""World Geodetic System 1984 (G2139)""],
+        MEMBER[""World Geodetic System 1984 (G2296)""],
+        ELLIPSOID[""WGS 84"",6378137,298.257223563,
+            LENGTHUNIT[""metre"",1]],
+        ENSEMBLEACCURACY[2.0]],
+    PRIMEM[""Greenwich"",0,
+        ANGLEUNIT[""degree"",0.0174532925199433]],
+    CS[ellipsoidal,2],
+        AXIS[""geodetic latitude (Lat)"",north,
+            ORDER[1],
+            ANGLEUNIT[""degree"",0.0174532925199433]],
+        AXIS[""geodetic longitude (Lon)"",east,
+            ORDER[2],
+            ANGLEUNIT[""degree"",0.0174532925199433]],
+    USAGE[
+        SCOPE[""Horizontal component of 3D system.""],
+        AREA[""World.""],
+        BBOX[-90,-180,90,180]],
+    ID[""EPSG"",4326]]"
+"1",""
+"1","
+"
+"0","point_map <- base_map +"
+"0","  geom_sf(data = df_ipeds |> filter(FIPS == 19), # to plot colleges in Iowa"
+"0","          aes(size = LPBOOKS),"
+"0","          alpha = 0.8,"
+"0","          shape = 21, "
+"0","          fill = ""black"", "
+"0","          color = ""white"") + "
+"0","  scale_size_continuous("
+"0","  labels = scales::label_number(scale = 1e-6, suffix = ""M"", accuracy = 0.1)"
+"0",") +"
+"0","  labs(size = ""Number of Books in Library"")"
+"0",""
+"0","## show new map"
+"0","point_map"
